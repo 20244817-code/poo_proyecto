@@ -4,19 +4,26 @@
  */
 package proyectotextil;
 
+import proyectotextil.auth.AuthManager;
+import proyectotextil.empleado.EmpleadoManager;
+
 /**
  *
  * @author User
  */
 public class MainPanel extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainPanel.class.getName());
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainPanel.class.getName());
+    private EmpleadoManager empleadoManager;
+    private AuthManager authManager;
+    
     /**
      * Creates new form MainPanel
      */
-    public MainPanel() {
+    public MainPanel(EmpleadoManager empleadoManager) {
         initComponents();
+        this.empleadoManager = empleadoManager;
+        this.authManager = new AuthManager(empleadoManager);
     }
 
     /**
@@ -37,10 +44,11 @@ public class MainPanel extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        username_field1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jPasswordField1 = new javax.swing.JPasswordField();
+        username_field = new javax.swing.JTextField();
+        javax.swing.JButton login_button = new javax.swing.JButton();
+        password_field = new javax.swing.JPasswordField();
         jLabel10 = new javax.swing.JLabel();
+        login_feedback = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
 
@@ -92,21 +100,31 @@ public class MainPanel extends javax.swing.JFrame {
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("CONTRASEÑA");
 
-        username_field1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 4, 0, new java.awt.Color(0, 194, 255)), null));
+        username_field.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 4, 0, new java.awt.Color(0, 194, 255)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
 
-        jButton1.setBackground(new java.awt.Color(255, 45, 149));
-        jButton1.setFont(new java.awt.Font("Arial Black", 0, 15)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(11, 11, 11));
-        jButton1.setText("¡ENTRAR!");
-        jButton1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        login_button.setBackground(new java.awt.Color(255, 45, 149));
+        login_button.setFont(new java.awt.Font("Arial Black", 0, 15)); // NOI18N
+        login_button.setForeground(new java.awt.Color(11, 11, 11));
+        login_button.setText("¡ENTRAR!");
+        login_button.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        login_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        login_button.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                login_buttonActionPerformed(evt);
+            }
+        });
 
-        jPasswordField1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 4, 0, new java.awt.Color(255, 230, 0)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        password_field.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 4, 0, new java.awt.Color(255, 230, 0)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
 
         jLabel10.setBackground(new java.awt.Color(154, 154, 154));
         jLabel10.setForeground(new java.awt.Color(154, 154, 154));
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setText("© 2026 · GRUPO 3 · 453");
+        jLabel10.setText("© 2026 · GRUPO 3 · Sección: 453");
+
+        login_feedback.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        login_feedback.setForeground(new java.awt.Color(255, 51, 51));
+        login_feedback.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        login_feedback.setText(" ");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -125,16 +143,19 @@ public class MainPanel extends javax.swing.JFrame {
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
             .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel7)
-                    .addComponent(username_field1, javax.swing.GroupLayout.DEFAULT_SIZE, 287, Short.MAX_VALUE)
-                    .addComponent(jPasswordField1))
-                .addGap(282, 282, 282))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(login_button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel7)
+                    .addComponent(username_field, javax.swing.GroupLayout.DEFAULT_SIZE, 287, Short.MAX_VALUE)
+                    .addComponent(password_field))
+                .addGap(282, 282, 282))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(login_feedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -152,16 +173,18 @@ public class MainPanel extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(username_field1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(username_field, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel7)
                 .addGap(18, 18, 18)
-                .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(password_field, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15)
+                .addComponent(login_feedback)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel10)
-                .addContainerGap(212, Short.MAX_VALUE))
+                .addContainerGap(198, Short.MAX_VALUE))
         );
 
         jPanel2.add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -190,6 +213,23 @@ public class MainPanel extends javax.swing.JFrame {
         setBounds(0, 0, 1129, 552);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void login_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_login_buttonActionPerformed
+        String username = username_field.getText();
+        char[] password = password_field.getPassword();
+        
+        if(username.isEmpty() || password.length == 0){
+            login_feedback.setText("!Debes ingresar un usuario y contraseña!");
+            return;
+        }
+        
+        if(!authManager.validatePassword(username, username)){
+            login_feedback.setText("Usuario o contraseña incorrectos.");
+            return;
+        }
+        
+        
+    }//GEN-LAST:event_login_buttonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -211,12 +251,16 @@ public class MainPanel extends javax.swing.JFrame {
         }
         //</editor-fold>
 
+        // CODIGO DEL PROYECTO
+        EmpleadoManager empleadoManager = new EmpleadoManager();
+        
+
+
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainPanel().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new MainPanel(empleadoManager).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
@@ -229,7 +273,8 @@ public class MainPanel extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField username_field1;
+    private javax.swing.JLabel login_feedback;
+    private javax.swing.JPasswordField password_field;
+    private javax.swing.JTextField username_field;
     // End of variables declaration//GEN-END:variables
 }

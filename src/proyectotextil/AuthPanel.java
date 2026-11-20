@@ -11,16 +11,16 @@ import proyectotextil.empleado.EmpleadoManager;
  *
  * @author User
  */
-public class MainPanel extends javax.swing.JFrame {
+public class AuthPanel extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainPanel.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AuthPanel.class.getName());
     private EmpleadoManager empleadoManager;
     private AuthManager authManager;
     
     /**
      * Creates new form MainPanel
      */
-    public MainPanel(EmpleadoManager empleadoManager) {
+    public AuthPanel(EmpleadoManager empleadoManager) {
         initComponents();
         this.empleadoManager = empleadoManager;
         this.authManager = new AuthManager(empleadoManager);
@@ -257,7 +257,7 @@ public class MainPanel extends javax.swing.JFrame {
 
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainPanel(empleadoManager).setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new AuthPanel(empleadoManager).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

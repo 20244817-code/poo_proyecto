@@ -1,5 +1,9 @@
 package proyectotextil;
 
+import proyectotextil.cliente.ClienteManager;
+import proyectotextil.empleado.Empleado;
+import proyectotextil.empleado.EmpleadoManager;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -11,13 +15,39 @@ package proyectotextil;
 public class MainMenu extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainMenu.class.getName());
+    private Empleado empleado;
+    private EmpleadoManager empleadoManager;
+    private ClienteManager clienteManager;
+    private int limiteDocumento; // 8 si es DNI, 11 si es RUC
 
     /**
      * Creates new form MainMenu
      */
-    public MainMenu() {
+    public MainMenu(Empleado empleado, EmpleadoManager empleadoManager) {
         initComponents();
+        this.empleado = empleado;
+        this.empleadoManager = empleadoManager;
+        this.clienteManager = new ClienteManager();
         mostrar("prendas");
+        elegirDocumento(true); // DNI elegido por defecto
+
+        String nombre = empleado.getNombres().trim();
+        String apellido = empleado.getApellidos().trim();
+        inicialesText.setText(("" + nombre.charAt(0) + apellido.charAt(0)).toUpperCase());
+
+        usernameDisplay.setText(nombre + " " + apellido);
+        setLocationRelativeTo(null);
+        updateClientesTab(clienteManager);
+
+    }
+
+    public void updateClientesTab(ClienteManager clienteManager) {
+        jTable1.getTableHeader().setBackground(new java.awt.Color(20, 20, 20));
+        jTable1.getTableHeader().setForeground(new java.awt.Color(138, 138, 138));
+        jTable1.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        jTable1.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(36, 36, 36)));
+        jTable1.getTableHeader().setPreferredSize(new java.awt.Dimension(jTable1.getColumnModel().getTotalColumnWidth(), 34));
+        clients_num_display.setText(clienteManager.getContadorCliente() + " Clientes");
     }
 
     /**
@@ -29,6 +59,7 @@ public class MainMenu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grupo_tipo_cliente = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         hub_tab1 = new javax.swing.JPanel();
         prendasClick = new javax.swing.JLabel();
@@ -47,11 +78,44 @@ public class MainMenu extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
+        inicialesText = new javax.swing.JLabel();
+        usernameDisplay = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         tab_personal = new javax.swing.JPanel();
         tab_clientes = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        clients_num_display = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jLabel7 = new javax.swing.JLabel();
+        nota_descuento = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jPanel7 = new javax.swing.JPanel();
+        btn_dni = new javax.swing.JButton();
+        btn_ruc = new javax.swing.JButton();
+        number_set_display = new javax.swing.JLabel();
+        number_set_display1 = new javax.swing.JLabel();
+        ruc_dni_text_field = new javax.swing.JTextField();
+        ruc_dni_text_field1 = new javax.swing.JTextField();
+        number_set_display2 = new javax.swing.JLabel();
+        ruc_dni_text_field2 = new javax.swing.JTextField();
+        number_set_display3 = new javax.swing.JLabel();
+        ruc_dni_text_field3 = new javax.swing.JTextField();
+        number_set_display4 = new javax.swing.JLabel();
+        ruc_dni_text_field4 = new javax.swing.JTextField();
+        number_set_display5 = new javax.swing.JLabel();
+        rb_minorista = new javax.swing.JRadioButton();
+        rb_mayorista = new javax.swing.JRadioButton();
+        rb_institucional = new javax.swing.JRadioButton();
+        btn_registrar = new javax.swing.JButton();
+        btn_modificar = new javax.swing.JButton();
+        btn_eliminar = new javax.swing.JButton();
         tab_materia = new javax.swing.JPanel();
         tab_pedidos = new javax.swing.JPanel();
         tab_reportes = new javax.swing.JPanel();
@@ -61,13 +125,21 @@ public class MainMenu extends javax.swing.JFrame {
         setBackground(new java.awt.Color(11, 11, 11));
 
         jPanel1.setBackground(new java.awt.Color(18, 18, 18));
+        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, new java.awt.Color(36, 36, 36)));
         jPanel1.setPreferredSize(new java.awt.Dimension(240, 544));
 
-        hub_tab1.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab1.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab1.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab1.setLayout(new java.awt.BorderLayout());
 
-        prendasClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        prendasClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        prendasClick.setForeground(new java.awt.Color(189, 189, 189));
+        prendasClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        prendasClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-prendas.png"))); // NOI18N
         prendasClick.setText("Modelos de Prendas");
+        prendasClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        prendasClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        prendasClick.setIconTextGap(12);
         prendasClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 prendasClickMousePressed(evt);
@@ -75,11 +147,18 @@ public class MainMenu extends javax.swing.JFrame {
         });
         hub_tab1.add(prendasClick, java.awt.BorderLayout.CENTER);
 
-        hub_tab2.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab2.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab2.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab2.setLayout(new java.awt.BorderLayout());
 
-        personalClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        personalClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        personalClick.setForeground(new java.awt.Color(189, 189, 189));
+        personalClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        personalClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-personal.png"))); // NOI18N
         personalClick.setText("Personal");
+        personalClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        personalClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        personalClick.setIconTextGap(12);
         personalClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 personalClickMousePressed(evt);
@@ -87,11 +166,18 @@ public class MainMenu extends javax.swing.JFrame {
         });
         hub_tab2.add(personalClick, java.awt.BorderLayout.CENTER);
 
-        hub_tab3.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab3.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab3.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab3.setLayout(new java.awt.BorderLayout());
 
-        clientesClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        clientesClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        clientesClick.setForeground(new java.awt.Color(189, 189, 189));
+        clientesClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        clientesClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-clientes.png"))); // NOI18N
         clientesClick.setText("Clientes");
+        clientesClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        clientesClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        clientesClick.setIconTextGap(12);
         clientesClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 clientesClickMousePressed(evt);
@@ -99,11 +185,18 @@ public class MainMenu extends javax.swing.JFrame {
         });
         hub_tab3.add(clientesClick, java.awt.BorderLayout.CENTER);
 
-        hub_tab4.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab4.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab4.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab4.setLayout(new java.awt.BorderLayout());
 
-        MPClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        MPClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        MPClick.setForeground(new java.awt.Color(189, 189, 189));
+        MPClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MPClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-materia.png"))); // NOI18N
         MPClick.setText("Materia Prima");
+        MPClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        MPClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        MPClick.setIconTextGap(12);
         MPClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 MPClickMousePressed(evt);
@@ -111,11 +204,18 @@ public class MainMenu extends javax.swing.JFrame {
         });
         hub_tab4.add(MPClick, java.awt.BorderLayout.CENTER);
 
-        hub_tab5.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab5.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab5.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab5.setLayout(new java.awt.BorderLayout());
 
-        pedidosClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pedidosClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        pedidosClick.setForeground(new java.awt.Color(189, 189, 189));
+        pedidosClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pedidosClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-pedidos.png"))); // NOI18N
         pedidosClick.setText("Pedidos");
+        pedidosClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        pedidosClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pedidosClick.setIconTextGap(12);
         pedidosClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 pedidosClickMousePressed(evt);
@@ -123,11 +223,18 @@ public class MainMenu extends javax.swing.JFrame {
         });
         hub_tab5.add(pedidosClick, java.awt.BorderLayout.CENTER);
 
-        hub_tab6.setPreferredSize(new java.awt.Dimension(187, 40));
+        hub_tab6.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab6.setPreferredSize(new java.awt.Dimension(212, 42));
         hub_tab6.setLayout(new java.awt.BorderLayout());
 
-        reportesClick.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        reportesClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        reportesClick.setForeground(new java.awt.Color(189, 189, 189));
+        reportesClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        reportesClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-reportes.png"))); // NOI18N
         reportesClick.setText("Reportes Gerenciales");
+        reportesClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        reportesClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        reportesClick.setIconTextGap(12);
         reportesClick.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 reportesClickMousePressed(evt);
@@ -141,44 +248,42 @@ public class MainMenu extends javax.swing.JFrame {
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Universidad_de_Lima_logo.png"))); // NOI18N
         jLabel8.setText("POO");
+        jLabel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
 
         jSeparator1.setBackground(new java.awt.Color(36, 36, 36));
         jSeparator1.setForeground(new java.awt.Color(36, 36, 36));
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/cinta-gamarra-v2.png"))); // NOI18N
-        jLabel9.setText("jLabel9");
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(153, 153, 153));
         jLabel1.setText("Taller . Gamarra");
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 0));
+        jPanel3.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 44, Short.MAX_VALUE)
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 44, Short.MAX_VALUE)
-        );
+        inicialesText.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        inicialesText.setForeground(new java.awt.Color(11, 11, 11));
+        inicialesText.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        inicialesText.setText("AP");
+        inicialesText.setPreferredSize(new java.awt.Dimension(44, 44));
+        jPanel3.add(inicialesText, java.awt.BorderLayout.CENTER);
 
-        jLabel10.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setText("Usuario");
+        usernameDisplay.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        usernameDisplay.setForeground(new java.awt.Color(255, 255, 255));
+        usernameDisplay.setText("Usuario");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(28, Short.MAX_VALUE)
+                .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(hub_tab5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(hub_tab4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -188,13 +293,13 @@ public class MainMenu extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(hub_tab6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addContainerGap())
+                        .addGap(13, 13, 13))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(usernameDisplay, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(26, 26, 26))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -202,32 +307,32 @@ public class MainMenu extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(20, 20, 20)
                 .addComponent(hub_tab1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel10)
+                        .addComponent(usernameDisplay)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addGap(20, 20, 20))
         );
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.WEST);
@@ -236,6 +341,7 @@ public class MainMenu extends javax.swing.JFrame {
         jPanel2.setLayout(new java.awt.BorderLayout());
 
         jPanel4.setBackground(new java.awt.Color(153, 255, 153));
+        jPanel4.setPreferredSize(new java.awt.Dimension(1040, 720));
         jPanel4.setLayout(new java.awt.CardLayout());
 
         tab_personal.setBackground(new java.awt.Color(153, 102, 255));
@@ -244,26 +350,392 @@ public class MainMenu extends javax.swing.JFrame {
         tab_personal.setLayout(tab_personalLayout);
         tab_personalLayout.setHorizontalGroup(
             tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGap(0, 1040, Short.MAX_VALUE)
         );
         tab_personalLayout.setVerticalGroup(
             tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 720, Short.MAX_VALUE)
         );
 
         jPanel4.add(tab_personal, "personal");
 
-        tab_clientes.setBackground(new java.awt.Color(255, 0, 255));
+        tab_clientes.setBackground(new java.awt.Color(11, 11, 11));
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 26)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Clientes");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel3.setText("Registra, modifica y elimina tiendas, colegios, empresas y personas.");
+
+        jPanel5.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel5.setForeground(new java.awt.Color(20, 20, 20));
+        jPanel5.setPreferredSize(new java.awt.Dimension(576, 590));
+
+        jLabel4.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel4.setText("Clientes Registrados");
+
+        clients_num_display.setForeground(new java.awt.Color(163, 163, 163));
+        clients_num_display.setText("X Clientes");
+
+        jScrollPane1.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(536, 510));
+        jScrollPane1.setRequestFocusEnabled(false);
+
+        jTable1.setBackground(new java.awt.Color(20, 20, 20));
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jTable1.setForeground(new java.awt.Color(229, 229, 229));
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Documento", "Nombre o razón social", "Tipo", "Teléfono"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable1.setFillsViewportHeight(true);
+        jTable1.setGridColor(new java.awt.Color(30, 30, 30));
+        jTable1.setInheritsPopupMenu(true);
+        jTable1.setRowHeight(42);
+        jTable1.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        jTable1.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane1.setViewportView(jTable1);
+
+        nota_descuento.setBackground(new java.awt.Color(26, 26, 26));
+        nota_descuento.setForeground(new java.awt.Color(189, 189, 189));
+        nota_descuento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-info.png"))); // NOI18N
+        nota_descuento.setText("El descuento de cada pedido se aplica según el tipo de cliente.");
+        nota_descuento.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
+        nota_descuento.setIconTextGap(8);
+        nota_descuento.setOpaque(true);
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nota_descuento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel7)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(clients_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(20, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(clients_num_display)
+                    .addComponent(jLabel7))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 496, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addComponent(nota_descuento)
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
+
+        jPanel6.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel6.setPreferredSize(new java.awt.Dimension(392, 590));
+        jPanel6.setRequestFocusEnabled(false);
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Nuevo Cliente");
+
+        jLabel6.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel6.setText("Tipo de documento");
+
+        jPanel7.setPreferredSize(new java.awt.Dimension(356, 34));
+        jPanel7.setLayout(new java.awt.GridLayout(1, 2));
+
+        btn_dni.setBackground(new java.awt.Color(26, 26, 26));
+        btn_dni.setForeground(new java.awt.Color(189, 189, 189));
+        btn_dni.setText("DNI · 8 digitos");
+        btn_dni.setAlignmentY(0.0F);
+        btn_dni.setAutoscrolls(true);
+        btn_dni.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 58, 58)));
+        btn_dni.setFocusPainted(false);
+        btn_dni.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_dniActionPerformed(evt);
+            }
+        });
+        jPanel7.add(btn_dni);
+
+        btn_ruc.setBackground(new java.awt.Color(26, 26, 26));
+        btn_ruc.setForeground(new java.awt.Color(189, 189, 189));
+        btn_ruc.setText("RUC · 11 dígitos");
+        btn_ruc.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 58, 58)));
+        btn_ruc.setFocusPainted(false);
+        btn_ruc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_rucActionPerformed(evt);
+            }
+        });
+        jPanel7.add(btn_ruc);
+
+        number_set_display.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display.setText("Teléfono");
+
+        number_set_display1.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display1.setText("Número de DNI");
+
+        ruc_dni_text_field.setBackground(new java.awt.Color(26, 26, 26));
+        ruc_dni_text_field.setForeground(new java.awt.Color(255, 255, 255));
+        ruc_dni_text_field.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        ruc_dni_text_field.setCaretColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        ruc_dni_text_field.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        ruc_dni_text_field1.setBackground(new java.awt.Color(26, 26, 26));
+        ruc_dni_text_field1.setForeground(new java.awt.Color(255, 255, 255));
+        ruc_dni_text_field1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        ruc_dni_text_field1.setCaretColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field1.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        ruc_dni_text_field1.setSelectionColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                ruc_dni_text_field1KeyTyped(evt);
+            }
+        });
+
+        number_set_display2.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display2.setText("Nombre o razón social");
+
+        ruc_dni_text_field2.setBackground(new java.awt.Color(26, 26, 26));
+        ruc_dni_text_field2.setForeground(new java.awt.Color(255, 255, 255));
+        ruc_dni_text_field2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        ruc_dni_text_field2.setCaretColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field2.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        ruc_dni_text_field2.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        number_set_display3.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display3.setText("Correo electronico");
+
+        ruc_dni_text_field3.setBackground(new java.awt.Color(26, 26, 26));
+        ruc_dni_text_field3.setForeground(new java.awt.Color(255, 255, 255));
+        ruc_dni_text_field3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        ruc_dni_text_field3.setCaretColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field3.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        ruc_dni_text_field3.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        number_set_display4.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display4.setText("Dirección");
+
+        ruc_dni_text_field4.setBackground(new java.awt.Color(26, 26, 26));
+        ruc_dni_text_field4.setForeground(new java.awt.Color(255, 255, 255));
+        ruc_dni_text_field4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        ruc_dni_text_field4.setCaretColor(new java.awt.Color(255, 45, 149));
+        ruc_dni_text_field4.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        ruc_dni_text_field4.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        number_set_display5.setForeground(new java.awt.Color(163, 163, 163));
+        number_set_display5.setText("Tipo de cliente");
+
+        rb_minorista.setBackground(new java.awt.Color(26, 26, 26));
+        grupo_tipo_cliente.add(rb_minorista);
+        rb_minorista.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        rb_minorista.setForeground(new java.awt.Color(255, 45, 149));
+        rb_minorista.setSelected(true);
+        rb_minorista.setText("<html><b><font color='#BDBDBD'>Minorista</font></b><font color='#A3A3A3'>  ·  sin descuento</font></html>");
+        rb_minorista.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        rb_minorista.setBorderPainted(true);
+        rb_minorista.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        rb_minorista.setFocusPainted(false);
+        rb_minorista.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                tipoClienteItemStateChanged(evt);
+            }
+        });
+
+        rb_mayorista.setBackground(new java.awt.Color(26, 26, 26));
+        grupo_tipo_cliente.add(rb_mayorista);
+        rb_mayorista.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        rb_mayorista.setForeground(new java.awt.Color(255, 45, 149));
+        rb_mayorista.setText("<html><b><font color='#FFE600'>Mayorista</font></b><font color='#A3A3A3'>  ·  descuento desde 200 prendas</font></html>");
+        rb_mayorista.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        rb_mayorista.setBorderPainted(true);
+        rb_mayorista.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        rb_mayorista.setFocusPainted(false);
+        rb_mayorista.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                tipoClienteItemStateChanged(evt);
+            }
+        });
+
+        rb_institucional.setBackground(new java.awt.Color(26, 26, 26));
+        grupo_tipo_cliente.add(rb_institucional);
+        rb_institucional.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        rb_institucional.setForeground(new java.awt.Color(255, 45, 149));
+        rb_institucional.setText("<html><b><font color='#00C2FF'>Institucional</font></b><font color='#A3A3A3'>  ·  uniformes con logo</font></html>");
+        rb_institucional.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        rb_institucional.setBorderPainted(true);
+        rb_institucional.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        rb_institucional.setFocusPainted(false);
+        rb_institucional.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                tipoClienteItemStateChanged(evt);
+            }
+        });
+
+        btn_registrar.setBackground(new java.awt.Color(255, 45, 149));
+        btn_registrar.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        btn_registrar.setForeground(new java.awt.Color(11, 11, 11));
+        btn_registrar.setText("REGISTRAR");
+        btn_registrar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)));
+        btn_registrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_registrar.setFocusPainted(false);
+
+        btn_modificar.setBackground(new java.awt.Color(31, 31, 31));
+        btn_modificar.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        btn_modificar.setForeground(new java.awt.Color(255, 255, 255));
+        btn_modificar.setText("Modificar");
+        btn_modificar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 58, 58)));
+        btn_modificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_modificar.setFocusPainted(false);
+
+        btn_eliminar.setBackground(new java.awt.Color(20, 20, 20));
+        btn_eliminar.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        btn_eliminar.setForeground(new java.awt.Color(255, 45, 149));
+        btn_eliminar.setText("Eliminar");
+        btn_eliminar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)));
+        btn_eliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_eliminar.setFocusPainted(false);
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+                .addGap(0, 21, Short.MAX_VALUE)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(number_set_display4)
+                    .addComponent(number_set_display5)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(ruc_dni_text_field3, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(ruc_dni_text_field, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(rb_minorista, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(ruc_dni_text_field2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 356, Short.MAX_VALUE)
+                        .addComponent(rb_mayorista, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(rb_institucional, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel6Layout.createSequentialGroup()
+                            .addComponent(btn_registrar, javax.swing.GroupLayout.DEFAULT_SIZE, 114, Short.MAX_VALUE)
+                            .addGap(8, 8, 8)
+                            .addComponent(btn_modificar, javax.swing.GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE)
+                            .addGap(8, 8, 8)
+                            .addComponent(btn_eliminar, javax.swing.GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE))))
+                .addGap(12, 12, 12))
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(number_set_display2)
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(number_set_display1)
+                        .addGroup(jPanel6Layout.createSequentialGroup()
+                            .addComponent(number_set_display)
+                            .addGap(137, 137, 137)
+                            .addComponent(number_set_display3))
+                        .addComponent(jLabel5)
+                        .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel6)
+                        .addComponent(ruc_dni_text_field1)
+                        .addComponent(ruc_dni_text_field4)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(number_set_display1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ruc_dni_text_field1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(number_set_display2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ruc_dni_text_field4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(number_set_display)
+                    .addComponent(number_set_display3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ruc_dni_text_field3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ruc_dni_text_field, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(number_set_display4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ruc_dni_text_field2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(number_set_display5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(rb_minorista, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(rb_mayorista, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(rb_institucional, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_registrar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_modificar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_eliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(27, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout tab_clientesLayout = new javax.swing.GroupLayout(tab_clientes);
         tab_clientes.setLayout(tab_clientesLayout);
         tab_clientesLayout.setHorizontalGroup(
             tab_clientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGroup(tab_clientesLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(tab_clientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(tab_clientesLayout.createSequentialGroup()
+                        .addGroup(tab_clientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel2))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(tab_clientesLayout.createSequentialGroup()
+                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(16, 16, 16))))
         );
         tab_clientesLayout.setVerticalGroup(
             tab_clientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGroup(tab_clientesLayout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3)
+                .addGap(18, 18, 18)
+                .addGroup(tab_clientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, 610, Short.MAX_VALUE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 610, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel4.add(tab_clientes, "clientes");
@@ -274,11 +746,11 @@ public class MainMenu extends javax.swing.JFrame {
         tab_materia.setLayout(tab_materiaLayout);
         tab_materiaLayout.setHorizontalGroup(
             tab_materiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGap(0, 1040, Short.MAX_VALUE)
         );
         tab_materiaLayout.setVerticalGroup(
             tab_materiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 720, Short.MAX_VALUE)
         );
 
         jPanel4.add(tab_materia, "materia");
@@ -289,11 +761,11 @@ public class MainMenu extends javax.swing.JFrame {
         tab_pedidos.setLayout(tab_pedidosLayout);
         tab_pedidosLayout.setHorizontalGroup(
             tab_pedidosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGap(0, 1040, Short.MAX_VALUE)
         );
         tab_pedidosLayout.setVerticalGroup(
             tab_pedidosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 720, Short.MAX_VALUE)
         );
 
         jPanel4.add(tab_pedidos, "pedidos");
@@ -304,11 +776,11 @@ public class MainMenu extends javax.swing.JFrame {
         tab_reportes.setLayout(tab_reportesLayout);
         tab_reportesLayout.setHorizontalGroup(
             tab_reportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGap(0, 1040, Short.MAX_VALUE)
         );
         tab_reportesLayout.setVerticalGroup(
             tab_reportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 720, Short.MAX_VALUE)
         );
 
         jPanel4.add(tab_reportes, "reportes");
@@ -319,11 +791,11 @@ public class MainMenu extends javax.swing.JFrame {
         modelo_prendas_tab.setLayout(modelo_prendas_tabLayout);
         modelo_prendas_tabLayout.setHorizontalGroup(
             modelo_prendas_tabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1073, Short.MAX_VALUE)
+            .addGap(0, 1040, Short.MAX_VALUE)
         );
         modelo_prendas_tabLayout.setVerticalGroup(
             modelo_prendas_tabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 720, Short.MAX_VALUE)
         );
 
         jPanel4.add(modelo_prendas_tab, "prendas");
@@ -369,6 +841,70 @@ public class MainMenu extends javax.swing.JFrame {
         mostrar("reportes");
     }//GEN-LAST:event_reportesClickMousePressed
 
+    private void btn_dniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_dniActionPerformed
+        // TODO add your handling code here:
+        elegirDocumento(true);
+    }//GEN-LAST:event_btn_dniActionPerformed
+
+    private void btn_rucActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_rucActionPerformed
+        // TODO add your handling code here:
+        elegirDocumento(false);
+    }//GEN-LAST:event_btn_rucActionPerformed
+
+    private void tipoClienteItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_tipoClienteItemStateChanged
+        // La opcion marcada lleva borde fucsia; las demas, borde gris
+        javax.swing.JRadioButton[] opciones = {rb_minorista, rb_mayorista, rb_institucional};
+        for (javax.swing.JRadioButton opcion : opciones) {
+            java.awt.Color colorBorde;
+            if (opcion.isSelected()) {
+                colorBorde = new java.awt.Color(255, 45, 149);
+            } else {
+                colorBorde = new java.awt.Color(46, 46, 46);
+            }
+            opcion.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(colorBorde),
+                    javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        }
+    }//GEN-LAST:event_tipoClienteItemStateChanged
+
+    private void ruc_dni_text_field1KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ruc_dni_text_field1KeyTyped
+        // Solo deja escribir numeros, y como maximo 8 (DNI) u 11 (RUC)
+        char tecla = evt.getKeyChar();
+        boolean lleno = ruc_dni_text_field1.getText().length() >= limiteDocumento
+                && ruc_dni_text_field1.getSelectedText() == null;
+        if (!Character.isDigit(tecla) || lleno) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_ruc_dni_text_field1KeyTyped
+
+    private void elegirDocumento(boolean esDni) {
+        java.awt.Color rosa = new java.awt.Color(255, 45, 149);
+        java.awt.Color oscuro = new java.awt.Color(26, 26, 26);
+        java.awt.Color negro = new java.awt.Color(11, 11, 11);
+        java.awt.Color gris = new java.awt.Color(189, 189, 189);
+
+        btn_dni.setBackground(esDni ? rosa : oscuro);
+        btn_dni.setForeground(esDni ? negro : gris);
+        btn_ruc.setBackground(esDni ? oscuro : rosa);
+        btn_ruc.setForeground(esDni ? gris : negro);
+
+        // Texto y limite de digitos segun el documento elegido
+        int nuevoLimite;
+        if (esDni) {
+            number_set_display1.setText("Número de DNI");
+            nuevoLimite = 8;
+        } else {
+            number_set_display1.setText("Número de RUC");
+            nuevoLimite = 11;
+        }
+        // Si cambia de DNI a RUC (o al reves), se borra el numero escrito
+        if (nuevoLimite != limiteDocumento) {
+            ruc_dni_text_field1.setText("");
+        }
+        limiteDocumento = nuevoLimite;
+
+    }
+
     /**
      * @param args the command line arguments
      */
@@ -378,9 +914,11 @@ public class MainMenu extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
+        javax.swing.UIManager.put("swing.boldMetal", Boolean.FALSE);
+        javax.swing.UIManager.put("TableHeader.cellBorder", javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10));
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Metal".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -391,36 +929,69 @@ public class MainMenu extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainMenu().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel MPClick;
+    private javax.swing.JButton btn_dni;
+    private javax.swing.JButton btn_eliminar;
+    private javax.swing.JButton btn_modificar;
+    private javax.swing.JButton btn_registrar;
+    private javax.swing.JButton btn_ruc;
     private javax.swing.JLabel clientesClick;
+    private javax.swing.JLabel clients_num_display;
+    private javax.swing.ButtonGroup grupo_tipo_cliente;
     private javax.swing.JPanel hub_tab1;
     private javax.swing.JPanel hub_tab2;
     private javax.swing.JPanel hub_tab3;
     private javax.swing.JPanel hub_tab4;
     private javax.swing.JPanel hub_tab5;
     private javax.swing.JPanel hub_tab6;
+    private javax.swing.JLabel inicialesText;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JTable jTable1;
     private javax.swing.JPanel modelo_prendas_tab;
+    private javax.swing.JLabel nota_descuento;
+    private javax.swing.JLabel number_set_display;
+    private javax.swing.JLabel number_set_display1;
+    private javax.swing.JLabel number_set_display2;
+    private javax.swing.JLabel number_set_display3;
+    private javax.swing.JLabel number_set_display4;
+    private javax.swing.JLabel number_set_display5;
     private javax.swing.JLabel pedidosClick;
     private javax.swing.JLabel personalClick;
     private javax.swing.JLabel prendasClick;
+    private javax.swing.JRadioButton rb_institucional;
+    private javax.swing.JRadioButton rb_mayorista;
+    private javax.swing.JRadioButton rb_minorista;
     private javax.swing.JLabel reportesClick;
+    private javax.swing.JTextField ruc_dni_text_field;
+    private javax.swing.JTextField ruc_dni_text_field1;
+    private javax.swing.JTextField ruc_dni_text_field2;
+    private javax.swing.JTextField ruc_dni_text_field3;
+    private javax.swing.JTextField ruc_dni_text_field4;
     private javax.swing.JPanel tab_clientes;
     private javax.swing.JPanel tab_materia;
     private javax.swing.JPanel tab_pedidos;
     private javax.swing.JPanel tab_personal;
     private javax.swing.JPanel tab_reportes;
+    private javax.swing.JLabel usernameDisplay;
     // End of variables declaration//GEN-END:variables
 }

@@ -24,6 +24,24 @@ public class EmpleadoManager {
         return empleado;
     }
 
+    public int getContadorEmpleados() {
+        return contadorEmpleados;
+    }
+
+    public void setContadorEmpleados(int contadorEmpleados) {
+        this.contadorEmpleados = contadorEmpleados;
+    }
+
+    public Empleado[] getEmpleados() {
+        return empleados;
+    }
+
+    public void setEmpleados(Empleado[] empleados) {
+        this.empleados = empleados;
+    }
+    
+    
+
     public Boolean modificarEmpleadoPorDNI(String DNI, Empleado empleadoModificado) {
         int indice = obtenerIndicePorDNI(DNI);
 

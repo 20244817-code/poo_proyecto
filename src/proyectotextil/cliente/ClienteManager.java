@@ -34,10 +34,12 @@ public class ClienteManager {
             System.out.println("!Este cliente ya existe! Dos usuarios no pueden tener el mismo DNI o RUC");
             return null;
         }
-        if (contadorCliente < clientes.length) {
-            clientes[contadorCliente] = cliente;
-            contadorCliente++;
+        if (contadorCliente >= clientes.length) {
+            System.out.println("La lista de clientes est\u00e1 llena");
+            return null;
         }
+        clientes[contadorCliente] = cliente;
+        contadorCliente++;
         return cliente;
     }
 

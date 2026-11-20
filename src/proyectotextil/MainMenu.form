@@ -719,7 +719,7 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="jTable1">
+                        <Component class="javax.swing.JTable" name="table_clients">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="14" green="14" red="14" type="rgb"/>
@@ -751,6 +751,9 @@
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
                           </Properties>
+                          <Events>
+                            <EventHandler event="mouseReleased" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="table_clientsMouseReleased"/>
+                          </Events>
                         </Component>
                       </SubComponents>
                     </Container>
@@ -799,15 +802,15 @@
                                   <Component id="number_set_display4" min="-2" max="-2" attributes="0"/>
                                   <Component id="number_set_display5" alignment="0" min="-2" max="-2" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="ruc_dni_text_field3" min="-2" pref="166" max="-2" attributes="0"/>
+                                      <Component id="text_phone" min="-2" pref="166" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="ruc_dni_text_field" min="-2" pref="181" max="-2" attributes="0"/>
+                                      <Component id="text_correo" min="-2" pref="181" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="rb_minorista" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="ruc_dni_text_field2" alignment="0" pref="356" max="32767" attributes="0"/>
-                                      <Component id="rb_mayorista" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="rb_institucional" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="opti_minorista" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="text_direccion" alignment="0" pref="356" max="32767" attributes="0"/>
+                                      <Component id="opti_mayorista" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="opti_insti" alignment="0" max="32767" attributes="0"/>
                                       <Group type="102" alignment="0" attributes="0">
                                           <Component id="btn_registrar" pref="114" max="32767" attributes="0"/>
                                           <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
@@ -833,8 +836,9 @@
                                       <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
                                       <Component id="jPanel7" max="32767" attributes="0"/>
                                       <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
-                                      <Component id="ruc_dni_text_field1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="ruc_dni_text_field4" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="text_ruc_dni" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="aviso_documento" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="text_name" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
@@ -848,16 +852,18 @@
                               <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="jPanel7" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="number_set_display1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="ruc_dni_text_field1" min="-2" pref="37" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="text_ruc_dni" min="-2" pref="34" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                              <Component id="aviso_documento" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                               <Component id="number_set_display2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="ruc_dni_text_field4" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="text_name" min="-2" pref="34" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="number_set_display" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -865,22 +871,22 @@
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="ruc_dni_text_field3" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
-                                  <Component id="ruc_dni_text_field" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                                  <Component id="text_phone" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
+                                  <Component id="text_correo" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="number_set_display4" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="ruc_dni_text_field2" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="text_direccion" min="-2" pref="34" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="number_set_display5" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="rb_minorista" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="opti_minorista" min="-2" pref="34" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="rb_mayorista" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="opti_mayorista" min="-2" pref="34" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="rb_institucional" min="-2" pref="37" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                              <Component id="opti_insti" min="-2" pref="34" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="btn_registrar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
                                   <Component id="btn_modificar" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
@@ -987,7 +993,7 @@
                         <Property name="text" type="java.lang.String" value="N&#xfa;mero de DNI"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="ruc_dni_text_field">
+                    <Component class="javax.swing.JTextField" name="text_correo">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1020,7 +1026,7 @@
                         </Property>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="ruc_dni_text_field1">
+                    <Component class="javax.swing.JTextField" name="text_ruc_dni">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1053,8 +1059,22 @@
                         </Property>
                       </Properties>
                       <Events>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="ruc_dni_text_field1KeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="text_ruc_dniKeyReleased"/>
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="text_ruc_dniKeyTyped"/>
                       </Events>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="aviso_documento">
+                      <Properties>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ad" green="5c" red="ff" type="rgb"/>
+                        </Property>
+                        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                          <Image iconType="3" name="/images/icon-alerta.png"/>
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;Ya existe un cliente con este RUC.&lt;br&gt;En su lugar se modificar&#xe1; su informaci&#xf3;n&lt;br&gt;si le das a Modificar.&lt;/html&gt;"/>
+                        <Property name="iconTextGap" type="int" value="6"/>
+                        <Property name="verticalTextPosition" type="int" value="1"/>
+                      </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="number_set_display2">
                       <Properties>
@@ -1064,7 +1084,7 @@
                         <Property name="text" type="java.lang.String" value="Nombre o raz&#xf3;n social"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="ruc_dni_text_field2">
+                    <Component class="javax.swing.JTextField" name="text_direccion">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1105,7 +1125,7 @@
                         <Property name="text" type="java.lang.String" value="Correo electronico"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="ruc_dni_text_field3">
+                    <Component class="javax.swing.JTextField" name="text_phone">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1146,7 +1166,7 @@
                         <Property name="text" type="java.lang.String" value="Direcci&#xf3;n"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="ruc_dni_text_field4">
+                    <Component class="javax.swing.JTextField" name="text_name">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1187,7 +1207,7 @@
                         <Property name="text" type="java.lang.String" value="Tipo de cliente"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="rb_minorista">
+                    <Component class="javax.swing.JRadioButton" name="opti_minorista">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1227,7 +1247,7 @@
                         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="tipoClienteItemStateChanged"/>
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="rb_mayorista">
+                    <Component class="javax.swing.JRadioButton" name="opti_mayorista">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1266,7 +1286,7 @@
                         <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="tipoClienteItemStateChanged"/>
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="rb_institucional">
+                    <Component class="javax.swing.JRadioButton" name="opti_insti">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="1a" green="1a" red="1a" type="rgb"/>
@@ -1329,6 +1349,9 @@
                         </Property>
                         <Property name="focusPainted" type="boolean" value="false"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_registrarActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="btn_modificar">
                       <Properties>
@@ -1354,6 +1377,9 @@
                         </Property>
                         <Property name="focusPainted" type="boolean" value="false"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_modificarActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="btn_eliminar">
                       <Properties>
@@ -1379,6 +1405,9 @@
                         </Property>
                         <Property name="focusPainted" type="boolean" value="false"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_eliminarActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

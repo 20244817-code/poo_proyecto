@@ -4,8 +4,8 @@ import proyectotextil.cliente.Cliente;
 
 public class Institucional extends Cliente {
 
-    public Institucional(String DNI_RUC, String nombre, String razonSocial, String numero, String correo, String direccion, String tipo) {
-        super(DNI_RUC, nombre, razonSocial, numero, correo, direccion, tipo);
+    public Institucional(String DNI_RUC, String nombre, String numero, String correo, String direccion, String tipo) {
+        super(DNI_RUC, nombre, numero, correo, direccion, tipo);
     }
 
     @Override

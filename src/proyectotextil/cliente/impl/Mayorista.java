@@ -4,8 +4,8 @@ import proyectotextil.cliente.Cliente;
 
 public class Mayorista extends Cliente {
 
-    public Mayorista(String DNI_RUC, String nombre, String razonSocial, String numero, String correo, String direccion, String tipo) {
-        super(DNI_RUC, nombre, razonSocial, numero, correo, direccion, tipo);
+    public Mayorista(String DNI_RUC, String nombre, String numero, String correo, String direccion, String tipo) {
+        super(DNI_RUC, nombre, numero, correo, direccion, tipo);
     }
 
     @Override

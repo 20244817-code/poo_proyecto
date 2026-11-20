@@ -4,16 +4,14 @@ public abstract class Cliente {
 
     private String DNI_RUC;
     private String nombre;
-    private String razonSocial;
     private String numero;
     private String correo;
     private String direccion;
     private String tipo;
 
-    public Cliente(String DNI_RUC, String nombre, String razonSocial, String numero, String correo, String direccion, String tipo) {
+    public Cliente(String DNI_RUC, String nombre, String numero, String correo, String direccion, String tipo) {
         this.DNI_RUC = DNI_RUC;
         this.nombre = nombre;
-        this.razonSocial = razonSocial;
         this.numero = numero;
         this.correo = correo;
         this.direccion = direccion;
@@ -36,14 +34,7 @@ public abstract class Cliente {
         this.nombre = nombre;
     }
 
-    public String getRazonSocial() {
-        return razonSocial;
-    }
-
-    public void setRazonSocial(String razonSocial) {
-        this.razonSocial = razonSocial;
-    }
-
+  
     public String getNumero() {
         return numero;
     }

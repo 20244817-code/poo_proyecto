@@ -9,8 +9,11 @@ public class Mayorista extends Cliente {
     }
 
     @Override
-    public double calcularDescuento() {
-        throw new UnsupportedOperationException("Not supported yet."); 
+    public double calcularDescuento(int totalPrendas) {
+        if (totalPrendas >= 200) {
+            return 0.10;
+        }
+        return 0;
     }
     
     

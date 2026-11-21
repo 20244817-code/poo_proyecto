@@ -69,6 +69,6 @@ public abstract class Cliente {
 
     
     
-    public abstract double calcularDescuento();
+    public abstract double calcularDescuento(int totalPrendas);
 
 }

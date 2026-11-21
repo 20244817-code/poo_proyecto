@@ -19,6 +19,7 @@ public class AuthPanel extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AuthPanel.class.getName());
     private EmpleadoManager empleadoManager;
     private AuthManager authManager;
+    private MainMenu mainMenu;
 
     /**
      * Creates new form MainPanel
@@ -27,6 +28,13 @@ public class AuthPanel extends javax.swing.JFrame {
         initComponents();
         this.empleadoManager = empleadoManager;
         this.authManager = new AuthManager(empleadoManager);
+    }
+
+    public AuthPanel(EmpleadoManager empleadoManager, MainMenu mainMenu) {
+        initComponents();
+        this.empleadoManager = empleadoManager;
+        this.authManager = new AuthManager(empleadoManager);
+        this.mainMenu = mainMenu;
     }
 
     /**
@@ -188,7 +196,12 @@ public class AuthPanel extends javax.swing.JFrame {
         }
 
         Empleado empleado = empleadoManager.obtenerEmpleadoPorUsuario(username);
-        new MainMenu(empleado, empleadoManager).setVisible(true);
+        if (mainMenu == null) {
+            new MainMenu(empleado, empleadoManager).setVisible(true);
+        } else {
+            mainMenu.iniciarSesion(empleado);
+            mainMenu.setVisible(true);
+        }
         dispose();
 
 

@@ -100,6 +100,7 @@ public class MainMenu extends javax.swing.JFrame {
         limpiarFormularioPaquete();
         updatePedidosTab(pedidoManager);
         limpiarFormularioPedido();
+        updatePersonalTab(empleadoManager);
         updateReportesTab();
 
     }
@@ -364,6 +365,7 @@ public class MainMenu extends javax.swing.JFrame {
 
         grupo_tipo_cliente = new javax.swing.ButtonGroup();
         grupo_estado_prenda = new javax.swing.ButtonGroup();
+        grupo_rol_empleado = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         hub_tab1 = new javax.swing.JPanel();
         prendasClick = new javax.swing.JLabel();
@@ -388,6 +390,32 @@ public class MainMenu extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         tab_personal = new javax.swing.JPanel();
+        jLabel102 = new javax.swing.JLabel();
+        jLabel103 = new javax.swing.JLabel();
+        jPanel44 = new javax.swing.JPanel();
+        jLabel104 = new javax.swing.JLabel();
+        empleados_num_display = new javax.swing.JLabel();
+        jScrollPane18 = new javax.swing.JScrollPane();
+        table_empleados = new javax.swing.JTable();
+        jPanel45 = new javax.swing.JPanel();
+        jLabel105 = new javax.swing.JLabel();
+        jLabel106 = new javax.swing.JLabel();
+        text_dni_empleado = new javax.swing.JTextField();
+        jLabel107 = new javax.swing.JLabel();
+        jLabel108 = new javax.swing.JLabel();
+        text_nombres_empleado = new javax.swing.JTextField();
+        text_apellidos_empleado = new javax.swing.JTextField();
+        jLabel109 = new javax.swing.JLabel();
+        jLabel110 = new javax.swing.JLabel();
+        text_usuario_empleado = new javax.swing.JTextField();
+        text_contrasenia_empleado = new javax.swing.JPasswordField();
+        jLabel111 = new javax.swing.JLabel();
+        opti_administrador = new javax.swing.JRadioButton();
+        opti_ejecutivo = new javax.swing.JRadioButton();
+        opti_jefe = new javax.swing.JRadioButton();
+        btn_registrar_empleado = new javax.swing.JButton();
+        btn_modificar_empleado = new javax.swing.JButton();
+        btn_eliminar_empleado = new javax.swing.JButton();
         tab_clientes = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -941,17 +969,340 @@ public class MainMenu extends javax.swing.JFrame {
         jPanel4.setPreferredSize(new java.awt.Dimension(1040, 720));
         jPanel4.setLayout(new java.awt.CardLayout());
 
-        tab_personal.setBackground(new java.awt.Color(153, 102, 255));
+        tab_personal.setBackground(new java.awt.Color(11, 11, 11));
+
+        jLabel102.setFont(new java.awt.Font("Segoe UI Semibold", 0, 26)); // NOI18N
+        jLabel102.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel102.setText("Personal");
+
+        jLabel103.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel103.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel103.setText("Registra, modifica y elimina a los empleados del taller.");
+
+        jPanel44.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel44.setPreferredSize(new java.awt.Dimension(528, 610));
+
+        jLabel104.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel104.setText("Empleados Registrados");
+
+        empleados_num_display.setForeground(new java.awt.Color(163, 163, 163));
+        empleados_num_display.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        empleados_num_display.setText("X Empleados");
+
+        jScrollPane18.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane18.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        table_empleados.setBackground(new java.awt.Color(20, 20, 20));
+        table_empleados.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        table_empleados.setForeground(new java.awt.Color(229, 229, 229));
+        table_empleados.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "DNI", "Nombres", "Apellidos", "Usuario", "Rol"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        table_empleados.setFillsViewportHeight(true);
+        table_empleados.setGridColor(new java.awt.Color(30, 30, 30));
+        table_empleados.setRowHeight(42);
+        table_empleados.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        table_empleados.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        table_empleados.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                table_empleadosMouseReleased(evt);
+            }
+        });
+        jScrollPane18.setViewportView(table_empleados);
+
+        javax.swing.GroupLayout jPanel44Layout = new javax.swing.GroupLayout(jPanel44);
+        jPanel44.setLayout(jPanel44Layout);
+        jPanel44Layout.setHorizontalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel44Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel44Layout.createSequentialGroup()
+                        .addComponent(jLabel104, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(empleados_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane18, javax.swing.GroupLayout.PREFERRED_SIZE, 488, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel44Layout.setVerticalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel44Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel104, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(empleados_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addComponent(jScrollPane18, javax.swing.GroupLayout.PREFERRED_SIZE, 554, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel45.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel45.setPreferredSize(new java.awt.Dimension(440, 610));
+
+        jLabel105.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jLabel105.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel105.setText("Nuevo Empleado");
+
+        jLabel106.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel106.setText("Número de DNI");
+
+        text_dni_empleado.setBackground(new java.awt.Color(26, 26, 26));
+        text_dni_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        text_dni_empleado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        text_dni_empleado.setCaretColor(new java.awt.Color(255, 45, 149));
+        text_dni_empleado.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        text_dni_empleado.setSelectionColor(new java.awt.Color(255, 45, 149));
+        text_dni_empleado.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                text_dni_empleadoKeyTyped(evt);
+            }
+        });
+
+        jLabel107.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel107.setText("Nombres");
+
+        jLabel108.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel108.setText("Apellidos");
+
+        text_nombres_empleado.setBackground(new java.awt.Color(26, 26, 26));
+        text_nombres_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        text_nombres_empleado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        text_nombres_empleado.setCaretColor(new java.awt.Color(255, 45, 149));
+        text_nombres_empleado.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        text_nombres_empleado.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        text_apellidos_empleado.setBackground(new java.awt.Color(26, 26, 26));
+        text_apellidos_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        text_apellidos_empleado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        text_apellidos_empleado.setCaretColor(new java.awt.Color(255, 45, 149));
+        text_apellidos_empleado.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        text_apellidos_empleado.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        jLabel109.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel109.setText("Usuario");
+
+        jLabel110.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel110.setText("Contraseña");
+
+        text_usuario_empleado.setBackground(new java.awt.Color(26, 26, 26));
+        text_usuario_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        text_usuario_empleado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        text_usuario_empleado.setCaretColor(new java.awt.Color(255, 45, 149));
+        text_usuario_empleado.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        text_usuario_empleado.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        text_contrasenia_empleado.setBackground(new java.awt.Color(26, 26, 26));
+        text_contrasenia_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        text_contrasenia_empleado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        text_contrasenia_empleado.setCaretColor(new java.awt.Color(255, 45, 149));
+        text_contrasenia_empleado.setSelectedTextColor(new java.awt.Color(11, 11, 11));
+        text_contrasenia_empleado.setSelectionColor(new java.awt.Color(255, 45, 149));
+
+        jLabel111.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel111.setText("Rol");
+
+        grupo_rol_empleado.add(opti_administrador);
+        opti_administrador.setBackground(new java.awt.Color(26, 26, 26));
+        opti_administrador.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        opti_administrador.setForeground(new java.awt.Color(255, 45, 149));
+        opti_administrador.setSelected(true);
+        opti_administrador.setText("<html><b><font color='#FF2D95'>Administrador</font></b></html>");
+        opti_administrador.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        opti_administrador.setBorderPainted(true);
+        opti_administrador.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        opti_administrador.setFocusPainted(false);
+        opti_administrador.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rolEmpleadoItemStateChanged(evt);
+            }
+        });
+
+        grupo_rol_empleado.add(opti_ejecutivo);
+        opti_ejecutivo.setBackground(new java.awt.Color(26, 26, 26));
+        opti_ejecutivo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        opti_ejecutivo.setForeground(new java.awt.Color(255, 45, 149));
+        opti_ejecutivo.setText("<html><b><font color='#FFE600'>Ejecutivo de Ventas</font></b></html>");
+        opti_ejecutivo.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        opti_ejecutivo.setBorderPainted(true);
+        opti_ejecutivo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        opti_ejecutivo.setFocusPainted(false);
+        opti_ejecutivo.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rolEmpleadoItemStateChanged(evt);
+            }
+        });
+
+        grupo_rol_empleado.add(opti_jefe);
+        opti_jefe.setBackground(new java.awt.Color(26, 26, 26));
+        opti_jefe.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        opti_jefe.setForeground(new java.awt.Color(255, 45, 149));
+        opti_jefe.setText("<html><b><font color='#00C2FF'>Jefe de Producción</font></b></html>");
+        opti_jefe.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 46, 46)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        opti_jefe.setBorderPainted(true);
+        opti_jefe.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        opti_jefe.setFocusPainted(false);
+        opti_jefe.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rolEmpleadoItemStateChanged(evt);
+            }
+        });
+
+        btn_registrar_empleado.setBackground(new java.awt.Color(255, 45, 149));
+        btn_registrar_empleado.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        btn_registrar_empleado.setForeground(new java.awt.Color(11, 11, 11));
+        btn_registrar_empleado.setText("REGISTRAR");
+        btn_registrar_empleado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)));
+        btn_registrar_empleado.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_registrar_empleado.setFocusPainted(false);
+        btn_registrar_empleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_registrar_empleadoActionPerformed(evt);
+            }
+        });
+
+        btn_modificar_empleado.setBackground(new java.awt.Color(31, 31, 31));
+        btn_modificar_empleado.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        btn_modificar_empleado.setForeground(new java.awt.Color(255, 255, 255));
+        btn_modificar_empleado.setText("Modificar");
+        btn_modificar_empleado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 58, 58)));
+        btn_modificar_empleado.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_modificar_empleado.setFocusPainted(false);
+        btn_modificar_empleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_modificar_empleadoActionPerformed(evt);
+            }
+        });
+
+        btn_eliminar_empleado.setBackground(new java.awt.Color(20, 20, 20));
+        btn_eliminar_empleado.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        btn_eliminar_empleado.setForeground(new java.awt.Color(255, 45, 149));
+        btn_eliminar_empleado.setText("Eliminar");
+        btn_eliminar_empleado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 45, 149)));
+        btn_eliminar_empleado.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_eliminar_empleado.setFocusPainted(false);
+        btn_eliminar_empleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_eliminar_empleadoActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel45Layout = new javax.swing.GroupLayout(jPanel45);
+        jPanel45.setLayout(jPanel45Layout);
+        jPanel45Layout.setHorizontalGroup(
+            jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel45Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel105, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel106, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(text_dni_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel45Layout.createSequentialGroup()
+                        .addComponent(jLabel107, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jLabel108, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel45Layout.createSequentialGroup()
+                        .addComponent(text_nombres_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(text_apellidos_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel45Layout.createSequentialGroup()
+                        .addComponent(jLabel109, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jLabel110, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel45Layout.createSequentialGroup()
+                        .addComponent(text_usuario_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(text_contrasenia_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel111, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(opti_administrador, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(opti_ejecutivo, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(opti_jefe, javax.swing.GroupLayout.PREFERRED_SIZE, 396, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel45Layout.createSequentialGroup()
+                        .addComponent(btn_registrar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(btn_modificar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(btn_eliminar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel45Layout.setVerticalGroup(
+            jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel45Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel105, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addComponent(jLabel106, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(text_dni_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel107, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel108, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(text_nombres_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(text_apellidos_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel109, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel110, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(text_usuario_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(text_contrasenia_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addComponent(jLabel111, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(opti_administrador, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(opti_ejecutivo, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(opti_jefe, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addGroup(jPanel45Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_registrar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_modificar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_eliminar_empleado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout tab_personalLayout = new javax.swing.GroupLayout(tab_personal);
         tab_personal.setLayout(tab_personalLayout);
         tab_personalLayout.setHorizontalGroup(
             tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1040, Short.MAX_VALUE)
+            .addGroup(tab_personalLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel102, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel103, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(tab_personalLayout.createSequentialGroup()
+                        .addComponent(jPanel44, javax.swing.GroupLayout.PREFERRED_SIZE, 528, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(16, 16, 16)
+                        .addComponent(jPanel45, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         tab_personalLayout.setVerticalGroup(
             tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 720, Short.MAX_VALUE)
+            .addGroup(tab_personalLayout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel102, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(jLabel103, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(tab_personalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel44, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel45, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel4.add(tab_personal, "personal");
@@ -6225,6 +6576,236 @@ public class MainMenu extends javax.swing.JFrame {
         btn_reporte_ingresos.setForeground(tarjeta.equals("ingresos") ? negro : gris);
     }
 
+    private void btn_registrar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_empleadoActionPerformed
+        if (!(empleado instanceof Administrador)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
+                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!formularioEmpleadoValido()) {
+            return;
+        }
+        if (empleadoManager.obtenerEmpleadoPorDNI(text_dni_empleado.getText().trim()) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ya existe un empleado con este DNI.\nSi quieres cambiar sus datos, usa Modificar.",
+                    "Empleado repetido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (empleadoManager.obtenerEmpleadoPorUsuario(text_usuario_empleado.getText().trim()) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ya existe un empleado con este usuario. Elige otro.",
+                    "Usuario repetido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (empleadoManager.agregarEmpleado(crearEmpleadoDesdeFormulario()) == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo registrar: la lista de empleados esta llena.",
+                    "Sin espacio", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        updatePersonalTab(empleadoManager);
+        limpiarFormularioEmpleado();
+    }//GEN-LAST:event_btn_registrar_empleadoActionPerformed
+
+    private void btn_modificar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_empleadoActionPerformed
+        if (!(empleado instanceof Administrador)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
+                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!formularioEmpleadoValido()) {
+            return;
+        }
+        String DNI = text_dni_empleado.getText().trim();
+        Empleado empleadoPorDNI = empleadoManager.obtenerEmpleadoPorDNI(DNI);
+        if (empleadoPorDNI == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No hay ningun empleado con este DNI.\nPara agregarlo, usa Registrar.",
+                    "Empleado no encontrado", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Empleado empleadoPorUsuario = empleadoManager.obtenerEmpleadoPorUsuario(text_usuario_empleado.getText().trim());
+        if (empleadoPorUsuario != null && empleadoPorUsuario != empleadoPorDNI) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ya existe otro empleado con este usuario. Elige otro.",
+                    "Usuario repetido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Empleado empleadoModificado = crearEmpleadoDesdeFormulario();
+        if (empleadoPorDNI == empleado && empleadoPorDNI.getClass() != empleadoModificado.getClass()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No puedes cambiar tu propio rol mientras tienes la sesion abierta.",
+                    "Rol no permitido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        empleadoManager.modificarEmpleadoPorDNI(DNI, empleadoModificado);
+        if (empleadoPorDNI == empleado) {
+            inicialesText.setText(("" + empleado.getNombres().trim().charAt(0) + empleado.getApellidos().trim().charAt(0)).toUpperCase());
+            usernameDisplay.setText(empleado.getNombres().trim() + " " + empleado.getApellidos().trim());
+        }
+        updatePersonalTab(empleadoManager);
+        limpiarFormularioEmpleado();
+    }//GEN-LAST:event_btn_modificar_empleadoActionPerformed
+
+    private void btn_eliminar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_empleadoActionPerformed
+        if (!(empleado instanceof Administrador)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
+                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        String DNI = text_dni_empleado.getText().trim();
+        if (DNI.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Elige un empleado de la tabla o escribe su DNI.",
+                    "Falta el DNI", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Empleado empleadoPorDNI = empleadoManager.obtenerEmpleadoPorDNI(DNI);
+        if (empleadoPorDNI == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No hay ningun empleado con este DNI.",
+                    "Empleado no encontrado", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (empleadoPorDNI == empleado) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No puedes eliminar tu propia cuenta mientras tienes la sesion abierta.",
+                    "Eliminacion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int respuesta = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Eliminar a " + empleadoPorDNI.getNombres() + " " + empleadoPorDNI.getApellidos() + " (" + DNI + ")?",
+                "Eliminar empleado", javax.swing.JOptionPane.YES_NO_OPTION);
+        if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
+            empleadoManager.removerEmpleadoPorDNI(DNI);
+            updatePersonalTab(empleadoManager);
+            limpiarFormularioEmpleado();
+        }
+    }//GEN-LAST:event_btn_eliminar_empleadoActionPerformed
+
+    private void table_empleadosMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_table_empleadosMouseReleased
+        int fila = table_empleados.getSelectedRow();
+        if (fila == -1) {
+            return;
+        }
+        Empleado empleadoElegido = empleadoManager.obtenerEmpleadoPorDNI(table_empleados.getValueAt(fila, 0).toString());
+        if (empleadoElegido == null) {
+            return;
+        }
+
+        text_dni_empleado.setText(empleadoElegido.getDNI());
+        text_nombres_empleado.setText(empleadoElegido.getNombres());
+        text_apellidos_empleado.setText(empleadoElegido.getApellidos());
+        text_usuario_empleado.setText(empleadoElegido.getUsuario());
+        text_contrasenia_empleado.setText(empleadoElegido.getContrasenia());
+        if (empleadoElegido instanceof EjecutivoVentas) {
+            opti_ejecutivo.setSelected(true);
+        } else if (empleadoElegido instanceof JefeProduccion) {
+            opti_jefe.setSelected(true);
+        } else {
+            opti_administrador.setSelected(true);
+        }
+    }//GEN-LAST:event_table_empleadosMouseReleased
+
+    private void text_dni_empleadoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_text_dni_empleadoKeyTyped
+        char tecla = evt.getKeyChar();
+        boolean lleno = text_dni_empleado.getText().length() >= 8
+                && text_dni_empleado.getSelectedText() == null;
+        if (!Character.isDigit(tecla) || lleno) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_text_dni_empleadoKeyTyped
+
+    private void rolEmpleadoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rolEmpleadoItemStateChanged
+        javax.swing.JRadioButton[] opciones = {opti_administrador, opti_ejecutivo, opti_jefe};
+        for (javax.swing.JRadioButton opcion : opciones) {
+            java.awt.Color colorBorde;
+            if (opcion.isSelected()) {
+                colorBorde = new java.awt.Color(255, 45, 149);
+            } else {
+                colorBorde = new java.awt.Color(46, 46, 46);
+            }
+            opcion.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(colorBorde),
+                    javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+        }
+    }//GEN-LAST:event_rolEmpleadoItemStateChanged
+
+    public void updatePersonalTab(EmpleadoManager empleadoManager) {
+        table_empleados.getTableHeader().setBackground(new java.awt.Color(20, 20, 20));
+        table_empleados.getTableHeader().setForeground(new java.awt.Color(138, 138, 138));
+        table_empleados.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        table_empleados.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(36, 36, 36)));
+        table_empleados.getTableHeader().setPreferredSize(new java.awt.Dimension(table_empleados.getColumnModel().getTotalColumnWidth(), 34));
+        table_empleados.getColumnModel().getColumn(4).setPreferredWidth(140);
+
+        DefaultTableModel model = (DefaultTableModel) table_empleados.getModel();
+        model.setRowCount(0);
+
+        for (Empleado empleadoRegistrado : empleadoManager.getEmpleados()) {
+            if (empleadoRegistrado != null) {
+                model.addRow(new Object[]{empleadoRegistrado.getDNI(), empleadoRegistrado.getNombres(), empleadoRegistrado.getApellidos(),
+                    empleadoRegistrado.getUsuario(), empleadoRegistrado.getRol()});
+            }
+        }
+        empleados_num_display.setText(empleadoManager.getContadorEmpleados() + " Empleados");
+    }
+
+    private boolean formularioEmpleadoValido() {
+        if (text_dni_empleado.getText().trim().length() != 8) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "El DNI debe tener 8 digitos.",
+                    "DNI incompleto", javax.swing.JOptionPane.WARNING_MESSAGE);
+            text_dni_empleado.requestFocus();
+            return false;
+        }
+        if (text_nombres_empleado.getText().trim().isEmpty() || text_apellidos_empleado.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Escribe los nombres y los apellidos.",
+                    "Faltan datos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        if (text_usuario_empleado.getText().trim().isEmpty() || text_contrasenia_empleado.getPassword().length == 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Escribe el usuario y la contraseña.",
+                    "Faltan datos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+
+    private Empleado crearEmpleadoDesdeFormulario() {
+        String DNI = text_dni_empleado.getText().trim();
+        String nombres = text_nombres_empleado.getText().trim();
+        String apellidos = text_apellidos_empleado.getText().trim();
+        String usuario = text_usuario_empleado.getText().trim();
+        String contrasenia = new String(text_contrasenia_empleado.getPassword());
+
+        if (opti_ejecutivo.isSelected()) {
+            return new EjecutivoVentas(DNI, nombres, apellidos, usuario, contrasenia, "Ejecutivo de Ventas");
+        }
+        if (opti_jefe.isSelected()) {
+            return new JefeProduccion(DNI, nombres, apellidos, usuario, contrasenia, "Jefe de Produccion");
+        }
+        return new Administrador(DNI, nombres, apellidos, usuario, contrasenia, "Administrador");
+    }
+
+    private void limpiarFormularioEmpleado() {
+        text_dni_empleado.setText("");
+        text_nombres_empleado.setText("");
+        text_apellidos_empleado.setText("");
+        text_usuario_empleado.setText("");
+        text_contrasenia_empleado.setText("");
+        opti_administrador.setSelected(true);
+        table_empleados.clearSelection();
+    }
+
     private Tela crearTelaDesdeFormulario() {
         String tipo = text_tipo_tela.getText().trim();
         String color = text_color_tela.getText().trim();
@@ -6870,5 +7451,32 @@ public class MainMenu extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane17;
     private javax.swing.JTable table_reporte_ingresos;
     private javax.swing.JButton btn_cerrar_sesion;
+    private javax.swing.ButtonGroup grupo_rol_empleado;
+    private javax.swing.JLabel jLabel102;
+    private javax.swing.JLabel jLabel103;
+    private javax.swing.JPanel jPanel44;
+    private javax.swing.JLabel jLabel104;
+    private javax.swing.JLabel empleados_num_display;
+    private javax.swing.JScrollPane jScrollPane18;
+    private javax.swing.JTable table_empleados;
+    private javax.swing.JPanel jPanel45;
+    private javax.swing.JLabel jLabel105;
+    private javax.swing.JLabel jLabel106;
+    private javax.swing.JTextField text_dni_empleado;
+    private javax.swing.JLabel jLabel107;
+    private javax.swing.JLabel jLabel108;
+    private javax.swing.JTextField text_nombres_empleado;
+    private javax.swing.JTextField text_apellidos_empleado;
+    private javax.swing.JLabel jLabel109;
+    private javax.swing.JLabel jLabel110;
+    private javax.swing.JTextField text_usuario_empleado;
+    private javax.swing.JPasswordField text_contrasenia_empleado;
+    private javax.swing.JLabel jLabel111;
+    private javax.swing.JRadioButton opti_administrador;
+    private javax.swing.JRadioButton opti_ejecutivo;
+    private javax.swing.JRadioButton opti_jefe;
+    private javax.swing.JButton btn_registrar_empleado;
+    private javax.swing.JButton btn_modificar_empleado;
+    private javax.swing.JButton btn_eliminar_empleado;
     // End of variables declaration//GEN-END:variables
 }

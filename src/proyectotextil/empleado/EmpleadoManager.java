@@ -20,8 +20,9 @@ public class EmpleadoManager {
         if (contadorEmpleados < empleados.length) {
             empleados[contadorEmpleados] = empleado;
             contadorEmpleados++;
+            return empleado;
         }
-        return empleado;
+        return null;
     }
 
     public int getContadorEmpleados() {
@@ -59,7 +60,16 @@ public class EmpleadoManager {
             return false;
         }
 
-        empleados[indice] = empleadoModificado;
+        if (empleados[indice].getClass() != empleadoModificado.getClass()) {
+            empleados[indice] = empleadoModificado;
+            return true;
+        }
+        empleados[indice].setDNI(empleadoModificado.getDNI());
+        empleados[indice].setNombres(empleadoModificado.getNombres());
+        empleados[indice].setApellidos(empleadoModificado.getApellidos());
+        empleados[indice].setUsuario(empleadoModificado.getUsuario());
+        empleados[indice].setContrasenia(empleadoModificado.getContrasenia());
+        empleados[indice].setRol(empleadoModificado.getRol());
         return true;
     }
 

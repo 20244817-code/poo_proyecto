@@ -231,6 +231,7 @@ public class AuthPanel extends javax.swing.JFrame {
         // CODIGO DEL PROYECTO
         EmpleadoManager empleadoManager = new EmpleadoManager();
         empleadoManager.agregarEmpleado(new Administrador("12345678", "Carlos", "Diaz", "admin", "1234", "Administrador"));
+        DatosPrueba.cargarEmpleados(empleadoManager);
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new AuthPanel(empleadoManager).setVisible(true));
     }

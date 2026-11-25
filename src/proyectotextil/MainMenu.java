@@ -78,6 +78,7 @@ public class MainMenu extends javax.swing.JFrame {
         this.prendaManager = new PrendaManager();
         this.pedidoManager = new PedidoManager();
         this.reporteManager = new ReporteManager(pedidoManager, prendaManager, servicioManager, paqueteManager);
+        DatosPrueba.cargarDatos(empleadoManager, clienteManager, telaManager, insumoManager, servicioManager, paqueteManager, prendaManager, pedidoManager);
         mostrar("prendas");
         elegirDocumento(true); 
         mostrarMateria("telas");
@@ -102,6 +103,7 @@ public class MainMenu extends javax.swing.JFrame {
         limpiarFormularioPedido();
         updatePersonalTab(empleadoManager);
         updateReportesTab();
+        aplicarPermisos();
 
     }
 
@@ -5036,9 +5038,8 @@ public class MainMenu extends javax.swing.JFrame {
         String apellido = empleado.getApellidos().trim();
         inicialesText.setText(("" + nombre.charAt(0) + apellido.charAt(0)).toUpperCase());
         usernameDisplay.setText(nombre + " " + apellido);
-        mostrar("prendas");
-        mostrarPanelPedido("nuevo");
         limpiarFormularioPedido();
+        aplicarPermisos();
     }
 
     private void prendasClickMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_prendasClickMousePressed
@@ -6256,8 +6257,10 @@ public class MainMenu extends javax.swing.JFrame {
         String estado = pedido.getEstado();
         boolean controlCalidad = estado.equals("En Acabado") || (estado.equals("En Confeccion") && !pedido.requiereAcabado());
         boolean puedeAvanzar = true;
+        boolean leToca = esJefeProduccion();
         if (estado.equals("Registrado")) {
             btn_avanzar_pedido.setText("REGISTRAR ADELANTO 50%");
+            leToca = esEjecutivoVentas();
         } else if (estado.equals("Confirmado")) {
             btn_avanzar_pedido.setText("INICIAR CORTE");
         } else if (estado.equals("En Corte")) {
@@ -6266,13 +6269,16 @@ public class MainMenu extends javax.swing.JFrame {
             btn_avanzar_pedido.setText("PASAR A ACABADO");
         } else if (estado.equals("Listo para Despacho")) {
             btn_avanzar_pedido.setText("REGISTRAR ENTREGA");
+            leToca = esEjecutivoVentas();
         } else if (controlCalidad) {
             btn_avanzar_pedido.setText("REGISTRA EL CONTROL DE CALIDAD");
             puedeAvanzar = false;
         } else {
             btn_avanzar_pedido.setText("PEDIDO CERRADO");
             puedeAvanzar = false;
+            leToca = true;
         }
+        btn_avanzar_pedido.setVisible(leToca);
         btn_avanzar_pedido.setEnabled(puedeAvanzar);
         if (puedeAvanzar) {
             btn_avanzar_pedido.setBackground(new java.awt.Color(255, 45, 149));
@@ -6290,6 +6296,8 @@ public class MainMenu extends javax.swing.JFrame {
         text_defecto_xl.setEnabled(controlCalidad);
         btn_registrar_calidad.setEnabled(controlCalidad);
         btn_cancelar_pedido.setEnabled(pedido.puedeModificarse());
+        jPanel29.setVisible(esJefeProduccion());
+        btn_cancelar_pedido.setVisible(esEjecutivoVentas());
 
         table_historial_pedido.getTableHeader().setBackground(new java.awt.Color(20, 20, 20));
         table_historial_pedido.getTableHeader().setForeground(new java.awt.Color(138, 138, 138));
@@ -6329,6 +6337,53 @@ public class MainMenu extends javax.swing.JFrame {
 
     private boolean esEjecutivoVentas() {
         return empleado instanceof EjecutivoVentas || empleado instanceof Administrador;
+    }
+
+    private void aplicarPermisos() {
+        boolean administrador = empleado instanceof Administrador;
+        hub_tab1.setVisible(administrador);
+        hub_tab2.setVisible(administrador);
+        hub_tab3.setVisible(esEjecutivoVentas());
+        hub_tab4.setVisible(administrador);
+        hub_tab6.setVisible(administrador);
+        btn_nuevo_pedido.setVisible(esEjecutivoVentas());
+
+        if (administrador) {
+            mostrar("prendas");
+        } else if (esEjecutivoVentas()) {
+            mostrar("clientes");
+        } else {
+            mostrar("pedidos");
+        }
+        if (esEjecutivoVentas()) {
+            mostrarPanelPedido("nuevo");
+        } else {
+            limpiarSeguimiento();
+        }
+    }
+
+    private void limpiarSeguimiento() {
+        pedidoSeleccionado = null;
+        table_pedidos.clearSelection();
+        seguimiento_titulo_display.setText("Elige un pedido de la tabla");
+        estado_pedido_display.setText("");
+        cliente_seg_display.setText("-");
+        entrega_seg_display.setText("-");
+        prendas_seg_display.setText("-");
+        total_seg_display.setText("-");
+        adelanto_display.setText("-");
+        btn_avanzar_pedido.setVisible(false);
+        jPanel29.setVisible(false);
+        btn_cancelar_pedido.setVisible(false);
+
+        table_historial_pedido.getTableHeader().setBackground(new java.awt.Color(20, 20, 20));
+        table_historial_pedido.getTableHeader().setForeground(new java.awt.Color(138, 138, 138));
+        table_historial_pedido.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        table_historial_pedido.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(36, 36, 36)));
+        table_historial_pedido.getTableHeader().setPreferredSize(new java.awt.Dimension(table_historial_pedido.getColumnModel().getTotalColumnWidth(), 28));
+        DefaultTableModel model = (DefaultTableModel) table_historial_pedido.getModel();
+        model.setRowCount(0);
+        mostrarPanelPedido("seguimiento");
     }
 
     private String nombreUsuario() {

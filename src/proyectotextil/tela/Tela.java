@@ -1,8 +1,9 @@
 package proyectotextil.tela;
 
 import java.util.UUID;
+import proyectotextil.inventario.Inventariable;
 
-public class Tela {
+public class Tela implements Inventariable {
 
     private final UUID codigo;
     private String tipo;
@@ -64,6 +65,22 @@ public class Tela {
         this.costoPorMetro = costoPorMetro;
     }
 
+    @Override
+    public String getDescripcion() {
+        return tipo + " " + color;
+    }
+
+    @Override
+    public String describirStock() {
+        return metrosStock + " m";
+    }
+
+    @Override
+    public String describirMinimo() {
+        return metrosMinimo + " m";
+    }
+
+    @Override
     public boolean estaBajoStockMinimo() {
         return metrosStock < metrosMinimo;
     }

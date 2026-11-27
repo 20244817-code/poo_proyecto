@@ -1,6 +1,6 @@
 package proyectotextil.empleado;
 
-public class Empleado {
+public abstract class Empleado implements Permisos {
 
     private String DNI;
     private String nombres;

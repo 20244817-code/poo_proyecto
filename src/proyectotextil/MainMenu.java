@@ -16,6 +16,7 @@ import proyectotextil.empleado.impl.EjecutivoVentas;
 import proyectotextil.empleado.impl.JefeProduccion;
 import proyectotextil.insumo.Insumo;
 import proyectotextil.insumo.InsumoManager;
+import proyectotextil.inventario.Inventariable;
 import proyectotextil.paquete.ItemPaquete;
 import proyectotextil.paquete.Paquete;
 import proyectotextil.paquete.PaqueteManager;
@@ -369,6 +370,8 @@ public class MainMenu extends javax.swing.JFrame {
         grupo_estado_prenda = new javax.swing.ButtonGroup();
         grupo_rol_empleado = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
+        hub_tab7 = new javax.swing.JPanel();
+        tableroClick = new javax.swing.JLabel();
         hub_tab1 = new javax.swing.JPanel();
         prendasClick = new javax.swing.JLabel();
         hub_tab2 = new javax.swing.JPanel();
@@ -629,6 +632,45 @@ public class MainMenu extends javax.swing.JFrame {
         btn_cancelar_pedido = new javax.swing.JButton();
         btn_nuevo_pedido = new javax.swing.JButton();
         tab_reportes = new javax.swing.JPanel();
+        tab_tablero = new javax.swing.JPanel();
+        jLabel112 = new javax.swing.JLabel();
+        jLabel113 = new javax.swing.JLabel();
+        jPanel46 = new javax.swing.JPanel();
+        jLabel115 = new javax.swing.JLabel();
+        jLabel114 = new javax.swing.JLabel();
+        registrado_num_display = new javax.swing.JLabel();
+        jScrollPane19 = new javax.swing.JScrollPane();
+        list_registrado = new javax.swing.JList<>();
+        jPanel47 = new javax.swing.JPanel();
+        jLabel117 = new javax.swing.JLabel();
+        jLabel116 = new javax.swing.JLabel();
+        confirmado_num_display = new javax.swing.JLabel();
+        jScrollPane20 = new javax.swing.JScrollPane();
+        list_confirmado = new javax.swing.JList<>();
+        jPanel48 = new javax.swing.JPanel();
+        jLabel119 = new javax.swing.JLabel();
+        jLabel118 = new javax.swing.JLabel();
+        corte_num_display = new javax.swing.JLabel();
+        jScrollPane21 = new javax.swing.JScrollPane();
+        list_corte = new javax.swing.JList<>();
+        jPanel49 = new javax.swing.JPanel();
+        jLabel121 = new javax.swing.JLabel();
+        jLabel120 = new javax.swing.JLabel();
+        confeccion_num_display = new javax.swing.JLabel();
+        jScrollPane22 = new javax.swing.JScrollPane();
+        list_confeccion = new javax.swing.JList<>();
+        jPanel50 = new javax.swing.JPanel();
+        jLabel123 = new javax.swing.JLabel();
+        jLabel122 = new javax.swing.JLabel();
+        acabado_num_display = new javax.swing.JLabel();
+        jScrollPane23 = new javax.swing.JScrollPane();
+        list_acabado = new javax.swing.JList<>();
+        jPanel51 = new javax.swing.JPanel();
+        jLabel125 = new javax.swing.JLabel();
+        jLabel124 = new javax.swing.JLabel();
+        listo_num_display = new javax.swing.JLabel();
+        jScrollPane24 = new javax.swing.JScrollPane();
+        list_listo = new javax.swing.JList<>();
         jLabel92 = new javax.swing.JLabel();
         jLabel93 = new javax.swing.JLabel();
         jPanel32 = new javax.swing.JPanel();
@@ -737,6 +779,25 @@ public class MainMenu extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(18, 18, 18));
         jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, new java.awt.Color(36, 36, 36)));
         jPanel1.setPreferredSize(new java.awt.Dimension(240, 544));
+
+        hub_tab7.setBackground(new java.awt.Color(18, 18, 18));
+        hub_tab7.setPreferredSize(new java.awt.Dimension(212, 42));
+        hub_tab7.setLayout(new java.awt.BorderLayout());
+
+        tableroClick.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableroClick.setForeground(new java.awt.Color(189, 189, 189));
+        tableroClick.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tableroClick.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-tablero.png"))); // NOI18N
+        tableroClick.setText("Tablero");
+        tableroClick.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
+        tableroClick.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tableroClick.setIconTextGap(12);
+        tableroClick.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                tableroClickMousePressed(evt);
+            }
+        });
+        hub_tab7.add(tableroClick, java.awt.BorderLayout.CENTER);
 
         hub_tab1.setBackground(new java.awt.Color(18, 18, 18));
         hub_tab1.setPreferredSize(new java.awt.Dimension(212, 42));
@@ -913,9 +974,10 @@ public class MainMenu extends javax.swing.JFrame {
                             .addComponent(hub_tab4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(hub_tab3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(hub_tab2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(hub_tab7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(hub_tab1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(hub_tab6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGap(13, 13, 13))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
@@ -933,6 +995,8 @@ public class MainMenu extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel8)
                 .addGap(20, 20, 20)
+                .addComponent(hub_tab7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
                 .addComponent(hub_tab1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
                 .addComponent(hub_tab2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -4395,6 +4459,371 @@ public class MainMenu extends javax.swing.JFrame {
 
         jPanel4.add(tab_reportes, "reportes");
 
+        tab_tablero.setBackground(new java.awt.Color(11, 11, 11));
+
+        jLabel112.setFont(new java.awt.Font("Segoe UI Semibold", 0, 26)); // NOI18N
+        jLabel112.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel112.setText("Tablero de Producción");
+
+        jLabel113.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel113.setForeground(new java.awt.Color(163, 163, 163));
+        jLabel113.setText("Pedidos activos agrupados por etapa de producción, con su fecha de entrega.");
+
+        jPanel46.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel46.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel115.setBackground(new java.awt.Color(189, 189, 189));
+        jLabel115.setOpaque(true);
+
+        jLabel114.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel114.setForeground(new java.awt.Color(189, 189, 189));
+        jLabel114.setText("Registrado");
+
+        registrado_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        registrado_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        registrado_num_display.setText("0 pedidos");
+
+        jScrollPane19.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane19.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane19.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_registrado.setBackground(new java.awt.Color(20, 20, 20));
+        list_registrado.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_registrado.setForeground(new java.awt.Color(229, 229, 229));
+        list_registrado.setFixedCellHeight(64);
+        list_registrado.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_registrado.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane19.setViewportView(list_registrado);
+
+        javax.swing.GroupLayout jPanel46Layout = new javax.swing.GroupLayout(jPanel46);
+        jPanel46.setLayout(jPanel46Layout);
+        jPanel46Layout.setHorizontalGroup(
+            jPanel46Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel46Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel46Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel115, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel114, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(registrado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane19, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel46Layout.setVerticalGroup(
+            jPanel46Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel46Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel115, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel114, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(registrado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane19, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel47.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel47.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel117.setBackground(new java.awt.Color(0, 194, 255));
+        jLabel117.setOpaque(true);
+
+        jLabel116.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel116.setForeground(new java.awt.Color(0, 194, 255));
+        jLabel116.setText("Confirmado");
+
+        confirmado_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        confirmado_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        confirmado_num_display.setText("0 pedidos");
+
+        jScrollPane20.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane20.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane20.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_confirmado.setBackground(new java.awt.Color(20, 20, 20));
+        list_confirmado.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_confirmado.setForeground(new java.awt.Color(229, 229, 229));
+        list_confirmado.setFixedCellHeight(64);
+        list_confirmado.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_confirmado.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane20.setViewportView(list_confirmado);
+
+        javax.swing.GroupLayout jPanel47Layout = new javax.swing.GroupLayout(jPanel47);
+        jPanel47.setLayout(jPanel47Layout);
+        jPanel47Layout.setHorizontalGroup(
+            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel47Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel117, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel116, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(confirmado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane20, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel47Layout.setVerticalGroup(
+            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel47Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel117, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel116, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(confirmado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane20, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel48.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel48.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel119.setBackground(new java.awt.Color(255, 230, 0));
+        jLabel119.setOpaque(true);
+
+        jLabel118.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel118.setForeground(new java.awt.Color(255, 230, 0));
+        jLabel118.setText("En Corte");
+
+        corte_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        corte_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        corte_num_display.setText("0 pedidos");
+
+        jScrollPane21.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane21.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane21.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_corte.setBackground(new java.awt.Color(20, 20, 20));
+        list_corte.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_corte.setForeground(new java.awt.Color(229, 229, 229));
+        list_corte.setFixedCellHeight(64);
+        list_corte.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_corte.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane21.setViewportView(list_corte);
+
+        javax.swing.GroupLayout jPanel48Layout = new javax.swing.GroupLayout(jPanel48);
+        jPanel48.setLayout(jPanel48Layout);
+        jPanel48Layout.setHorizontalGroup(
+            jPanel48Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel48Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel48Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel119, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel118, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(corte_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane21, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel48Layout.setVerticalGroup(
+            jPanel48Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel48Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel119, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel118, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(corte_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane21, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel49.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel49.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel121.setBackground(new java.awt.Color(255, 230, 0));
+        jLabel121.setOpaque(true);
+
+        jLabel120.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel120.setForeground(new java.awt.Color(255, 230, 0));
+        jLabel120.setText("En Confección");
+
+        confeccion_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        confeccion_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        confeccion_num_display.setText("0 pedidos");
+
+        jScrollPane22.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane22.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane22.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_confeccion.setBackground(new java.awt.Color(20, 20, 20));
+        list_confeccion.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_confeccion.setForeground(new java.awt.Color(229, 229, 229));
+        list_confeccion.setFixedCellHeight(64);
+        list_confeccion.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_confeccion.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane22.setViewportView(list_confeccion);
+
+        javax.swing.GroupLayout jPanel49Layout = new javax.swing.GroupLayout(jPanel49);
+        jPanel49.setLayout(jPanel49Layout);
+        jPanel49Layout.setHorizontalGroup(
+            jPanel49Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel49Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel49Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel121, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel120, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(confeccion_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane22, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel49Layout.setVerticalGroup(
+            jPanel49Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel49Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel121, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel120, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(confeccion_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane22, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel50.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel50.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel123.setBackground(new java.awt.Color(255, 230, 0));
+        jLabel123.setOpaque(true);
+
+        jLabel122.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel122.setForeground(new java.awt.Color(255, 230, 0));
+        jLabel122.setText("En Acabado");
+
+        acabado_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        acabado_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        acabado_num_display.setText("0 pedidos");
+
+        jScrollPane23.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane23.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane23.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_acabado.setBackground(new java.awt.Color(20, 20, 20));
+        list_acabado.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_acabado.setForeground(new java.awt.Color(229, 229, 229));
+        list_acabado.setFixedCellHeight(64);
+        list_acabado.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_acabado.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane23.setViewportView(list_acabado);
+
+        javax.swing.GroupLayout jPanel50Layout = new javax.swing.GroupLayout(jPanel50);
+        jPanel50.setLayout(jPanel50Layout);
+        jPanel50Layout.setHorizontalGroup(
+            jPanel50Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel50Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel50Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel123, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel122, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(acabado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane23, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel50Layout.setVerticalGroup(
+            jPanel50Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel50Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel123, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel122, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(acabado_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane23, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel51.setBackground(new java.awt.Color(20, 20, 20));
+        jPanel51.setPreferredSize(new java.awt.Dimension(154, 610));
+
+        jLabel125.setBackground(new java.awt.Color(0, 230, 118));
+        jLabel125.setOpaque(true);
+
+        jLabel124.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        jLabel124.setForeground(new java.awt.Color(0, 230, 118));
+        jLabel124.setText("Listo para Despacho");
+
+        listo_num_display.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        listo_num_display.setForeground(new java.awt.Color(138, 138, 138));
+        listo_num_display.setText("0 pedidos");
+
+        jScrollPane24.setBackground(new java.awt.Color(20, 20, 20));
+        jScrollPane24.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane24.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        list_listo.setBackground(new java.awt.Color(20, 20, 20));
+        list_listo.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        list_listo.setForeground(new java.awt.Color(229, 229, 229));
+        list_listo.setFixedCellHeight(64);
+        list_listo.setSelectionBackground(new java.awt.Color(36, 18, 27));
+        list_listo.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane24.setViewportView(list_listo);
+
+        javax.swing.GroupLayout jPanel51Layout = new javax.swing.GroupLayout(jPanel51);
+        jPanel51.setLayout(jPanel51Layout);
+        jPanel51Layout.setHorizontalGroup(
+            jPanel51Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel51Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel51Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel125, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel124, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(listo_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane24, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel51Layout.setVerticalGroup(
+            jPanel51Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel51Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel125, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel124, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(listo_num_display, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane24, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout tab_tableroLayout = new javax.swing.GroupLayout(tab_tablero);
+        tab_tablero.setLayout(tab_tableroLayout);
+        tab_tableroLayout.setHorizontalGroup(
+            tab_tableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tab_tableroLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(tab_tableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel112, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel113, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(tab_tableroLayout.createSequentialGroup()
+                        .addComponent(jPanel46, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel47, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel48, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel49, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel50, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel51, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        tab_tableroLayout.setVerticalGroup(
+            tab_tableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tab_tableroLayout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel112, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(jLabel113, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(tab_tableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel46, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel47, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel48, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel49, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel50, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel51, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel4.add(tab_tablero, "tablero");
+
         modelo_prendas_tab.setBackground(new java.awt.Color(11, 11, 11));
 
         jLabel46.setFont(new java.awt.Font("Segoe UI Semibold", 0, 26)); // NOI18N
@@ -5042,6 +5471,11 @@ public class MainMenu extends javax.swing.JFrame {
         aplicarPermisos();
     }
 
+    private void tableroClickMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableroClickMousePressed
+        mostrar("tablero");
+        updateTableroTab();
+    }//GEN-LAST:event_tableroClickMousePressed
+
     private void prendasClickMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_prendasClickMousePressed
         // TODO add your handling code here:
         mostrar("prendas");
@@ -5113,6 +5547,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_text_ruc_dniKeyTyped
 
     private void btn_registrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrarActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarClientes())) {
+            return;
+        }
         if (!formularioValido()) {
             return;
         }
@@ -5136,6 +5573,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrarActionPerformed
 
     private void btn_modificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificarActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarClientes())) {
+            return;
+        }
         if (!formularioValido()) {
             return;
         }
@@ -5154,6 +5594,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificarActionPerformed
 
     private void btn_eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminarActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarClientes())) {
+            return;
+        }
         String DNI_RUC = text_ruc_dni.getText().trim();
         if (DNI_RUC.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5228,6 +5671,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_paquetesActionPerformed
 
     private void btn_registrar_telaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_telaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         if (!formularioTelaValido()) {
             return;
         }
@@ -5244,6 +5690,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_telaActionPerformed
 
     private void btn_modificar_telaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_telaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_telas.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5262,6 +5711,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_telaActionPerformed
 
     private void btn_eliminar_telaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_telaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_telas.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5296,6 +5748,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_table_telasMouseReleased
 
     private void btn_registrar_insumoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_insumoActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         if (!formularioInsumoValido()) {
             return;
         }
@@ -5312,6 +5767,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_insumoActionPerformed
 
     private void btn_modificar_insumoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_insumoActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_insumos.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5330,6 +5788,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_insumoActionPerformed
 
     private void btn_eliminar_insumoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_insumoActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_insumos.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5363,6 +5824,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_table_insumosMouseReleased
 
     private void btn_registrar_servicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_servicioActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         if (!formularioServicioValido()) {
             return;
         }
@@ -5379,6 +5843,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_servicioActionPerformed
 
     private void btn_modificar_servicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_servicioActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_servicios.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5397,6 +5864,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_servicioActionPerformed
 
     private void btn_eliminar_servicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_servicioActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_servicios.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5430,6 +5900,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_table_serviciosMouseReleased
 
     private void btn_registrar_paqueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_paqueteActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         if (!formularioPaqueteValido()) {
             return;
         }
@@ -5446,6 +5919,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_paqueteActionPerformed
 
     private void btn_modificar_paqueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_paqueteActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_paquetes.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5464,6 +5940,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_paqueteActionPerformed
 
     private void btn_eliminar_paqueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_paqueteActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_paquetes.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5573,6 +6052,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_talla_xlActionPerformed
 
     private void btn_registrar_prendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_prendaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         if (!formularioPrendaValido()) {
             return;
         }
@@ -5589,6 +6071,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_prendaActionPerformed
 
     private void btn_modificar_prendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_prendaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_prendas.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5613,6 +6098,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_prendaActionPerformed
 
     private void btn_eliminar_prendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_prendaActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarCatalogo())) {
+            return;
+        }
         int fila = table_prendas.getSelectedRow();
         if (fila == -1) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -5950,6 +6438,9 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_table_extras_pedidoMouseReleased
 
     private void btn_registrar_pedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_pedidoActionPerformed
+        if (!tienePermiso(empleado.puedeGestionarPedidos())) {
+            return;
+        }
         int indiceCliente = combo_cliente_pedido.getSelectedIndex();
         if (indiceCliente <= 0) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -6332,29 +6823,63 @@ public class MainMenu extends javax.swing.JFrame {
     }
 
     private boolean esJefeProduccion() {
-        return empleado instanceof JefeProduccion || empleado instanceof Administrador;
+        return empleado.puedeRegistrarProduccion();
     }
 
     private boolean esEjecutivoVentas() {
-        return empleado instanceof EjecutivoVentas || empleado instanceof Administrador;
+        return empleado.puedeGestionarPedidos();
+    }
+
+    private boolean tienePermiso(boolean permiso) {
+        if (!permiso) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Tu rol no tiene permiso para esta accion.",
+                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
+        return permiso;
+    }
+
+    public void updateTableroTab() {
+        llenarEtapa("Registrado", list_registrado, registrado_num_display);
+        llenarEtapa("Confirmado", list_confirmado, confirmado_num_display);
+        llenarEtapa("En Corte", list_corte, corte_num_display);
+        llenarEtapa("En Confeccion", list_confeccion, confeccion_num_display);
+        llenarEtapa("En Acabado", list_acabado, acabado_num_display);
+        llenarEtapa("Listo para Despacho", list_listo, listo_num_display);
+    }
+
+    private void llenarEtapa(String etapa, javax.swing.JList<String> lista, javax.swing.JLabel contador) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        javax.swing.DefaultListModel<String> modelo = new javax.swing.DefaultListModel<>();
+
+        for (Pedido pedido : pedidoManager.getPedidos()) {
+            if (pedido != null && pedido.getEstado().equals(etapa)) {
+                String cliente = pedido.getCliente().getNombre();
+                if (cliente.length() > 20) {
+                    cliente = cliente.substring(0, 18) + "...";
+                }
+                modelo.addElement("<html><b>N° " + String.format("%04d", pedido.getNumero()) + "</b><br>" + cliente
+                        + "<br><font color='#8A8A8A'>Entrega " + pedido.getFechaEntrega().format(formato) + "</font></html>");
+            }
+        }
+        lista.setModel(modelo);
+        if (modelo.getSize() == 1) {
+            contador.setText("1 pedido");
+        } else {
+            contador.setText(modelo.getSize() + " pedidos");
+        }
     }
 
     private void aplicarPermisos() {
-        boolean administrador = empleado instanceof Administrador;
-        hub_tab1.setVisible(administrador);
-        hub_tab2.setVisible(administrador);
-        hub_tab3.setVisible(esEjecutivoVentas());
-        hub_tab4.setVisible(administrador);
-        hub_tab6.setVisible(administrador);
-        btn_nuevo_pedido.setVisible(esEjecutivoVentas());
+        hub_tab1.setVisible(empleado.puedeGestionarCatalogo());
+        hub_tab2.setVisible(empleado.puedeGestionarPersonal());
+        hub_tab3.setVisible(empleado.puedeGestionarClientes());
+        hub_tab4.setVisible(empleado.puedeGestionarCatalogo());
+        hub_tab6.setVisible(empleado.puedeVerReportes());
+        btn_nuevo_pedido.setVisible(empleado.puedeGestionarPedidos());
 
-        if (administrador) {
-            mostrar("prendas");
-        } else if (esEjecutivoVentas()) {
-            mostrar("clientes");
-        } else {
-            mostrar("pedidos");
-        }
+        mostrar("tablero");
+        updateTableroTab();
         if (esEjecutivoVentas()) {
             mostrarPanelPedido("nuevo");
         } else {
@@ -6532,16 +7057,18 @@ public class MainMenu extends javax.swing.JFrame {
         DefaultTableModel modelStock = (DefaultTableModel) table_stock_bajo.getModel();
         modelStock.setRowCount(0);
         for (Tela tela : telaManager.getTelas()) {
-            if (tela != null && tela.estaBajoStockMinimo()) {
-                modelStock.addRow(new Object[]{"Tela", tela.getTipo() + " " + tela.getColor(), tela.getMetrosStock() + " m", tela.getMetrosMinimo() + " m"});
-            }
+            agregarStockBajo(modelStock, "Tela", tela);
         }
         for (Insumo insumo : insumoManager.getInsumos()) {
-            if (insumo != null && insumo.estaBajoStockMinimo()) {
-                modelStock.addRow(new Object[]{"Insumo", insumo.getNombre(), insumo.getStock(), insumo.getStockMinimo()});
-            }
+            agregarStockBajo(modelStock, "Insumo", insumo);
         }
         stock_bajo_num_display.setText(modelStock.getRowCount() + " por reponer");
+    }
+
+    private void agregarStockBajo(DefaultTableModel model, String material, Inventariable item) {
+        if (item != null && item.estaBajoStockMinimo()) {
+            model.addRow(new Object[]{material, item.getDescripcion(), item.describirStock(), item.describirMinimo()});
+        }
     }
 
     public void updateReportePersonal() {
@@ -6632,10 +7159,7 @@ public class MainMenu extends javax.swing.JFrame {
     }
 
     private void btn_registrar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registrar_empleadoActionPerformed
-        if (!(empleado instanceof Administrador)) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
-                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+        if (!tienePermiso(empleado.puedeGestionarPersonal())) {
             return;
         }
         if (!formularioEmpleadoValido()) {
@@ -6665,10 +7189,7 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_registrar_empleadoActionPerformed
 
     private void btn_modificar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_modificar_empleadoActionPerformed
-        if (!(empleado instanceof Administrador)) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
-                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+        if (!tienePermiso(empleado.puedeGestionarPersonal())) {
             return;
         }
         if (!formularioEmpleadoValido()) {
@@ -6707,10 +7228,7 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_modificar_empleadoActionPerformed
 
     private void btn_eliminar_empleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminar_empleadoActionPerformed
-        if (!(empleado instanceof Administrador)) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Solo el Administrador puede registrar, modificar o eliminar empleados.",
-                    "Accion no permitida", javax.swing.JOptionPane.WARNING_MESSAGE);
+        if (!tienePermiso(empleado.puedeGestionarPersonal())) {
             return;
         }
         String DNI = text_dni_empleado.getText().trim();
@@ -7533,5 +8051,46 @@ public class MainMenu extends javax.swing.JFrame {
     private javax.swing.JButton btn_registrar_empleado;
     private javax.swing.JButton btn_modificar_empleado;
     private javax.swing.JButton btn_eliminar_empleado;
+    private javax.swing.JPanel tab_tablero;
+    private javax.swing.JLabel jLabel112;
+    private javax.swing.JLabel jLabel113;
+    private javax.swing.JPanel jPanel46;
+    private javax.swing.JLabel jLabel115;
+    private javax.swing.JLabel jLabel114;
+    private javax.swing.JLabel registrado_num_display;
+    private javax.swing.JScrollPane jScrollPane19;
+    private javax.swing.JList<String> list_registrado;
+    private javax.swing.JPanel jPanel47;
+    private javax.swing.JLabel jLabel117;
+    private javax.swing.JLabel jLabel116;
+    private javax.swing.JLabel confirmado_num_display;
+    private javax.swing.JScrollPane jScrollPane20;
+    private javax.swing.JList<String> list_confirmado;
+    private javax.swing.JPanel jPanel48;
+    private javax.swing.JLabel jLabel119;
+    private javax.swing.JLabel jLabel118;
+    private javax.swing.JLabel corte_num_display;
+    private javax.swing.JScrollPane jScrollPane21;
+    private javax.swing.JList<String> list_corte;
+    private javax.swing.JPanel jPanel49;
+    private javax.swing.JLabel jLabel121;
+    private javax.swing.JLabel jLabel120;
+    private javax.swing.JLabel confeccion_num_display;
+    private javax.swing.JScrollPane jScrollPane22;
+    private javax.swing.JList<String> list_confeccion;
+    private javax.swing.JPanel jPanel50;
+    private javax.swing.JLabel jLabel123;
+    private javax.swing.JLabel jLabel122;
+    private javax.swing.JLabel acabado_num_display;
+    private javax.swing.JScrollPane jScrollPane23;
+    private javax.swing.JList<String> list_acabado;
+    private javax.swing.JPanel jPanel51;
+    private javax.swing.JLabel jLabel125;
+    private javax.swing.JLabel jLabel124;
+    private javax.swing.JLabel listo_num_display;
+    private javax.swing.JScrollPane jScrollPane24;
+    private javax.swing.JList<String> list_listo;
+    private javax.swing.JPanel hub_tab7;
+    private javax.swing.JLabel tableroClick;
     // End of variables declaration//GEN-END:variables
 }

@@ -1,8 +1,9 @@
 package proyectotextil.insumo;
 
 import java.util.UUID;
+import proyectotextil.inventario.Inventariable;
 
-public class Insumo {
+public class Insumo implements Inventariable {
 
     private final UUID codigo;
     private String tipo;
@@ -54,6 +55,22 @@ public class Insumo {
         this.stockMinimo = stockMinimo;
     }
 
+    @Override
+    public String getDescripcion() {
+        return nombre;
+    }
+
+    @Override
+    public String describirStock() {
+        return String.valueOf(stock);
+    }
+
+    @Override
+    public String describirMinimo() {
+        return String.valueOf(stockMinimo);
+    }
+
+    @Override
     public boolean estaBajoStockMinimo() {
         return stock < stockMinimo;
     }

@@ -8,4 +8,34 @@ public class Administrador extends Empleado {
         super(DNI, nombres, apellidos, usuario, contrasenia, rol);
     }
 
+    @Override
+    public boolean puedeGestionarPersonal() {
+        return true;
+    }
+
+    @Override
+    public boolean puedeGestionarCatalogo() {
+        return true;
+    }
+
+    @Override
+    public boolean puedeGestionarClientes() {
+        return true;
+    }
+
+    @Override
+    public boolean puedeGestionarPedidos() {
+        return true;
+    }
+
+    @Override
+    public boolean puedeRegistrarProduccion() {
+        return true;
+    }
+
+    @Override
+    public boolean puedeVerReportes() {
+        return true;
+    }
+
 }

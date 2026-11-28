@@ -86,7 +86,7 @@ public class MainMenu extends javax.swing.JFrame {
         this.compManager = new ComprobanteManager();
         this.reporteManager = new ReporteManager(pedidoManager, prendaManager, servicioManager, paqueteManager);
         DatosPrueba.cargarDatos(empleadoManager, clienteManager, telaManager, insumoManager, servicioManager, paqueteManager, prendaManager, pedidoManager);
-        mostrar("prendas");
+        mostrar("prendas"); 
         elegirDocumento(true); 
         mostrarMateria("telas");
         mostrarReporte("produccion");

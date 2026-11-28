@@ -94,5 +94,5 @@ public abstract class Comprobante {
 
     public Pedido getPedido() {
         return pedido;
-    }
-}
+    } 
+}  

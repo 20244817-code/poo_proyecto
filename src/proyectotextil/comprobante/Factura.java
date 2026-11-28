@@ -9,7 +9,7 @@ public class Factura extends Comprobante {
 
     public Factura(Pedido pedido, String ruc, String razon) {
         super(pedido);
-        this.ruc = ruc;
+        this.ruc = ruc; 
         this.razon = razon;
     }
  

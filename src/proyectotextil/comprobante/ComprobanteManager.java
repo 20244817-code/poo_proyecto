@@ -10,8 +10,8 @@ public class ComprobanteManager {
         this.contador = 0;
         this.lista = new Comprobante[50];
         this.ultimo = 0;
-    }
-
+    } 
+ 
     public Comprobante agregar(Comprobante c) {
         if (contador >= lista.length) {
             System.out.println("La lista de comprobantes esta llena");
@@ -30,5 +30,5 @@ public class ComprobanteManager {
 
     public Comprobante[] getLista() {
         return lista;
-    }
+    } 
 }

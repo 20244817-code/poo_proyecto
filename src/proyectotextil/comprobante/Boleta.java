@@ -1,3 +1,4 @@
+
 package proyectotextil.comprobante;
 
 import proyectotextil.pedido.Pedido;
@@ -6,7 +7,7 @@ public class Boleta extends Comprobante {
 
     public Boleta(Pedido pedido) {
         super(pedido);
-    }
+    } 
 
     @Override
     public String tipo() { 

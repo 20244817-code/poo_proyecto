@@ -33,4 +33,4 @@ public class Factura extends Comprobante {
     public String datos() {
         return "Razon social: " + razon + "  RUC: " + ruc;
     }
-}
+} 

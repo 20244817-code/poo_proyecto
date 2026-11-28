@@ -1,7 +1,7 @@
 
-package proyectotextil.comprobante;
+package     proyectotextil.comprobante;
 
-import proyectotextil.pedido.Pedido;
+import proyectotextil.pedido.Pedido; 
 
 public class Boleta extends Comprobante {
 

@@ -4,7 +4,7 @@ import proyectotextil.pedido.Pedido;
 
 public class Factura extends Comprobante {
 
-    private String ruc;
+    private String ruc; 
     private String razon;
 
     public Factura(Pedido pedido, String ruc, String razon) {

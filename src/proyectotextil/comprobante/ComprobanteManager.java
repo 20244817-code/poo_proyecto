@@ -20,8 +20,8 @@ public class ComprobanteManager {
         ultimo++;
         c.setNumero(ultimo);
         lista[contador] = c;
-        contador++;
-        return c;
+        contador++; 
+        return c; 
     }
 
     public int getContador() {

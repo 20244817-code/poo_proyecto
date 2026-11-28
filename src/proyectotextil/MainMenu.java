@@ -1,5 +1,9 @@
 package proyectotextil;
 
+import proyectotextil.comprobante.Boleta;
+import proyectotextil.comprobante.Comprobante;
+import proyectotextil.comprobante.ComprobanteManager;
+import proyectotextil.comprobante.Factura;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -63,6 +67,7 @@ public class MainMenu extends javax.swing.JFrame {
     private Pedido pedidoActual;
     private Pedido pedidoSeleccionado;
     private ReporteManager reporteManager;
+    private ComprobanteManager  compManager;
 
     /**
      * Creates new form MainMenu
@@ -78,6 +83,7 @@ public class MainMenu extends javax.swing.JFrame {
         this.paqueteManager = new PaqueteManager();
         this.prendaManager = new PrendaManager();
         this.pedidoManager = new PedidoManager();
+        this.compManager = new ComprobanteManager();
         this.reporteManager = new ReporteManager(pedidoManager, prendaManager, servicioManager, paqueteManager);
         DatosPrueba.cargarDatos(empleadoManager, clienteManager, telaManager, insumoManager, servicioManager, paqueteManager, prendaManager, pedidoManager);
         mostrar("prendas");
@@ -6570,7 +6576,15 @@ public class MainMenu extends javax.swing.JFrame {
                         "Sin permiso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 return;
             }
+                        Comprobante c = pedirComprobante(pedidoSeleccionado);
+            if (c == null) {
+                return;
+            }
             error = pedidoSeleccionado.registrarEntrega(nombreUsuario());
+            if (error.isEmpty()) {
+                compManager.agregar(c);
+                mostrarComprobante(c);
+            }
         } else {
             return;
         }
@@ -6822,6 +6836,41 @@ public class MainMenu extends javax.swing.JFrame {
         ((java.awt.CardLayout) jPanel31.getLayout()).show(jPanel31, tarjeta);
     }
 
+        private Comprobante pedirComprobante(Pedido pedido) {
+        String[] opciones = {"Boleta", "Factura"};
+        int opcion = javax.swing.JOptionPane.showOptionDialog(this,
+                "Que comprobante pide el cliente?", "Comprobante",
+                javax.swing.JOptionPane.DEFAULT_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null, opciones, opciones[0]);
+        if (opcion == -1) {
+            return null;
+        }
+
+        Comprobante c;
+        if (opcion == 0) {
+            c = new Boleta(pedido);
+        } else {
+            String razon = javax.swing.JOptionPane.showInputDialog(this, "Razon social:", pedido.getCliente().getNombre());
+            String ruc = javax.swing.JOptionPane.showInputDialog(this, "RUC:", pedido.getCliente().getDNI_RUC());
+            c = new Factura(pedido, ruc, razon);
+        }
+
+        String error = c.validar();
+        if (!error.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, error, "Faltan datos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
+        return c;
+    }
+
+    private void mostrarComprobante(Comprobante c) {
+        javax.swing.JTextArea area = new javax.swing.JTextArea(c.detalle());
+        area.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 13));
+        area.setEditable(false);
+        javax.swing.JOptionPane.showMessageDialog(this, new javax.swing.JScrollPane(area),
+                c.tipo() + " emitida", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }
+    
     private boolean esJefeProduccion() {
         return empleado.puedeRegistrarProduccion();
     }

@@ -9,7 +9,7 @@ public class Boleta extends Comprobante {
     }
 
     @Override
-    public String tipo() {
+    public String tipo() { 
         return "Boleta";
     }
 
@@ -23,4 +23,4 @@ public class Boleta extends Comprobante {
         return "Cliente: " + getPedido().getCliente().getNombre()
                 + "  Doc.: " + getPedido().getCliente().getDNI_RUC();
     }
-}
+} 

@@ -12,7 +12,7 @@ public class Factura extends Comprobante {
         this.ruc = ruc;
         this.razon = razon;
     }
-
+ 
     @Override
     public String tipo() {
         return "Factura";

@@ -6041,7 +6041,15 @@ public class MainMenu extends javax.swing.JFrame {
             if (respuesta != javax.swing.JOptionPane.YES_OPTION) {
                 return;
             }
-            error = pedidoSeleccionado.registrarAdelanto(nombreUsuario());
+                        Comprobante comprobante = pedirComprobante(pedidoSeleccionado);
+            if (comprobante == null) {
+                return;
+            }
+            error = pedidoSeleccionado.registrarEntrega(nombreUsuario());
+            if (error.isEmpty()) {
+                comprobanteManager.agregarComprobante(comprobante);
+                mostrarComprobante(comprobante);
+}
         } else if (estado.equals("Confirmado")) {
             if (!esJefeProduccion()) {
                 javax.swing.JOptionPane.showMessageDialog(this,
@@ -7485,4 +7493,12 @@ public class MainMenu extends javax.swing.JFrame {
     private javax.swing.JButton btn_modificar_empleado;
     private javax.swing.JButton btn_eliminar_empleado;
     // End of variables declaration//GEN-END:variables
+
+    private void mostrarComprobante(Comprobante comprobante) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private Comprobante pedirComprobante(Pedido pedidoSeleccionado) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
